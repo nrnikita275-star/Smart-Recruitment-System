@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Applied Jobs</title>
+
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/dashboard-theme.css">
+</head>
+
+
+<body class="app-body">
+
+
+<!-- ================= SIDEBAR ================= -->
+
+<div class="sidebar">
+
+    <div class="brand">
+
+        <span class="mark">🚀</span>
+
+        <span class="text">
+            Smart<span class="accent">Recruit</span>
+            <span class="sub">Candidate</span>
+        </span>
+
+    </div>
+
+
+    <div class="nav">
+
+        <a href="{% url 'candidate_dashboard' %}"
+           class="nav-link">
+
+            <span class="ic">🏠</span>
+            <span class="label">Dashboard</span>
+
+        </a>
+
+
+        <a href="{% url 'candidate_profile' %}"
+           class="nav-link">
+
+            <span class="ic">👤</span>
+            <span class="label">My Profile</span>
+
+        </a>
+
+
+        <a href="{% url 'upload_resume' %}"
+           class="nav-link">
+
+            <span class="ic">📄</span>
+            <span class="label">Upload Resume</span>
+
+        </a>
+
+
+        <a href="{% url 'job_list' %}"
+           class="nav-link">
+
+            <span class="ic">💼</span>
+            <span class="label">Available Jobs</span>
+
+        </a>
+
+
+        <a href="{% url 'applied_jobs' %}"
+           class="nav-link active">
+
+            <span class="ic">📋</span>
+            <span class="label">Applied Jobs</span>
+
+        </a>
+
+
+        <a href="{% url 'interview_status' %}"
+           class="nav-link">
+
+            <span class="ic">📅</span>
+            <span class="label">Interview Status</span>
+
+        </a>
+
+
+        <a href="{% url 'notification' %}"
+           class="nav-link">
+
+            <span class="ic">🔔</span>
+            <span class="label">Notifications</span>
+
+        </a>
+
+    </div>
+
+
+    <div class="nav-foot">
+
+        <a href="{% url 'logout' %}"
+           class="nav-link">
+
+            <span class="ic">🚪</span>
+            <span class="label">Logout</span>
+
+        </a>
+
+    </div>
+
+</div>
+
+
+
+<!-- ================= MAIN PANEL ================= -->
+
+<div class="main-panel">
+
+
+    <!-- ================= TOP BAR ================= -->
+
+    <div class="topbar">
+
+        <div>
+
+            <h2>
+                Applied Jobs
+            </h2>
+
+            <div class="crumb">
+                Track the status of every application
+            </div>
+
+        </div>
+
+
+        <div class="topbar-user">
+
+            <div class="avatar">
+
+                {{ candidate.first_name|slice:":1"|upper }}{{ candidate.last_name|slice:":1"|upper }}
+
+            </div>
+
+
+            <div>
+
+                <b>
+                    {{ candidate.first_name }}
+                </b>
+
+                <small>
+                    Candidate
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================= APPLICATION SECTION ================= -->
+
+    <div class="section"
+         style="
+             margin:26px 34px;
+         ">
+
+
+        <!-- ================= MESSAGES ================= -->
+
+        {% if messages %}
+
+            {% for message in messages %}
+
+                <p style="
+                    padding:10px 14px;
+                    border-radius:8px;
+                    margin-bottom:12px;
+                    color:#0E3A3B;
+                    background:#eef7f5;
+                    font-weight:600;
+                ">
+
+                    {{ message }}
+
+                </p>
+
+            {% endfor %}
+
+        {% endif %}
+
+
+
+        {% if applications %}
+
+
+            <!-- ================= SUMMARY ================= -->
+
+            <div style="
+                display:flex;
+                justify-content:space-between;
+                align-items:center;
+                margin-bottom:18px;
+                gap:15px;
+                flex-wrap:wrap;
+            ">
+
+
+                <div>
+
+                    <h3 style="
+                        margin:0 0 5px;
+                    ">
+
+                        Your Applications
+
+                    </h3>
+
+
+                    <p style="
+                        margin:0;
+                        color:#587170;
+                    ">
+
+                        You have submitted
+                        <b>{{ applications|length }}</b>
+                        application{{ applications|length|pluralize }}.
+
+                    </p>
+
+                </div>
+
+
+                <a href="{% url 'job_list' %}"
+                   class="apply-btn"
+                   style="text-decoration:none;">
+
+                    + Browse More Jobs
+
+                </a>
+
+            </div>
+
+
+
+            <!-- ================= APPLICATION TABLE ================= -->
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Company
+                            </th>
+
+                            <th>
+                                Job Role
+                            </th>
+
+                            <th>
+                                Location
+                            </th>
+
+                            <th>
+                                Applied On
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                    {% for app in applications %}
+
+                        <tr>
+
+                            <!-- COMPANY -->
+
+                            <td>
+
+                                <strong>
+                                    {{ app.job.company.company_name }}
+                                </strong>
+
+                            </td>
+
+
+                            <!-- JOB -->
+
+                            <td>
+
+                                {{ app.job.title }}
+
+                            </td>
+
+
+                            <!-- LOCATION -->
+
+                            <td>
+
+                                {% if app.job.location %}
+
+                                    📍 {{ app.job.location }}
+
+                                {% else %}
+
+                                    -
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- APPLIED DATE -->
+
+                            <td>
+
+                                {{ app.applied_at|date:"d M Y" }}
+
+                                <br>
+
+                                <small style="color:#78908f;">
+
+                                    {{ app.applied_at|date:"h:i A" }}
+
+                                </small>
+
+                            </td>
+
+
+                            <!-- STATUS -->
+
+                            <td>
+
+                                {% if app.status == "Shortlisted" %}
+
+                                    <span
+                                        class="status shortlisted"
+                                        style="
+                                            font-weight:600;
+                                        "
+                                    >
+
+                                        ✓ Shortlisted
+
+                                    </span>
+
+
+                                {% elif app.status == "Rejected" %}
+
+                                    <span
+                                        class="status rejected"
+                                        style="
+                                            font-weight:600;
+                                        "
+                                    >
+
+                                        ✕ Rejected
+
+                                    </span>
+
+
+                                {% elif app.status == "Interview Scheduled" %}
+
+                                    <span
+                                        class="status interview"
+                                        style="
+                                            font-weight:600;
+                                        "
+                                    >
+
+                                        📅 Interview Scheduled
+
+                                    </span>
+
+
+                                {% elif app.status == "Selected" %}
+
+                                    <span
+                                        class="status selected"
+                                        style="
+                                            font-weight:600;
+                                        "
+                                    >
+
+                                        🎉 Selected
+
+                                    </span>
+
+
+                                {% else %}
+
+                                    <span
+                                        class="status applied"
+                                        style="
+                                            font-weight:600;
+                                        "
+                                    >
+
+                                        ● {{ app.status }}
+
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+
+        {% else %}
+
+
+            <!-- ================= EMPTY STATE ================= -->
+
+            <div class="job-card fade-up"
+                 style="
+                    text-align:center;
+                    padding:45px 25px;
+                    width:100%;
+                    box-sizing:border-box;
+                 ">
+
+
+                <div style="
+                    font-size:50px;
+                    margin-bottom:12px;
+                ">
+
+                    📋
+
+                </div>
+
+
+                <h3>
+
+                    No Applications Yet
+
+                </h3>
+
+
+                <p style="
+                    color:#587170;
+                    margin-bottom:22px;
+                ">
+
+                    You haven't applied for any jobs yet.
+                    Explore available jobs and find your
+                    next opportunity.
+
+                </p>
+
+
+                <a href="{% url 'job_list' %}"
+                   class="apply-btn"
+                   style="text-decoration:none;">
+
+                    Browse Available Jobs
+
+                </a>
+
+            </div>
+
+
+        {% endif %}
+
+    </div>
+
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        © 2026 Smart Recruitment & Candidate Management System
+
+    </footer>
+
+
+</div>
+
+
+</body>
+</html>

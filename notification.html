@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notifications</title>
+
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/dashboard-theme.css">
+</head>
+
+<body class="app-body">
+
+<div class="sidebar">
+
+<div class="brand">
+    <span class="mark">🚀</span>
+    <span class="text">
+        Smart<span class="accent">Recruit</span>
+        <span class="sub">Candidate</span>
+    </span>
+</div>
+
+<div class="nav">
+
+<a href="{% url 'candidate_dashboard' %}" class="nav-link">
+    <span class="ic">🏠</span>
+    <span class="label">Dashboard</span>
+</a>
+
+<a href="{% url 'candidate_profile' %}" class="nav-link">
+    <span class="ic">👤</span>
+    <span class="label">My Profile</span>
+</a>
+
+<a href="{% url 'upload_resume' %}" class="nav-link">
+    <span class="ic">📄</span>
+    <span class="label">Upload Resume</span>
+</a>
+
+<a href="{% url 'job_list' %}" class="nav-link">
+    <span class="ic">💼</span>
+    <span class="label">Available Jobs</span>
+</a>
+
+<a href="{% url 'applied_jobs' %}" class="nav-link">
+    <span class="ic">📋</span>
+    <span class="label">Applied Jobs</span>
+</a>
+
+<a href="{% url 'interview_status' %}" class="nav-link">
+    <span class="ic">📅</span>
+    <span class="label">Interview Status</span>
+</a>
+
+<a href="{% url 'notification' %}" class="nav-link active">
+    <span class="ic">🔔</span>
+    <span class="label">Notifications</span>
+</a>
+
+</div>
+
+<div class="nav-foot">
+
+<a href="{% url 'logout' %}" class="nav-link">
+    <span class="ic">🚪</span>
+    <span class="label">Logout</span>
+</a>
+
+</div>
+</div>
+
+
+<div class="main-panel">
+
+<!-- TOP BAR -->
+
+<div class="topbar">
+
+<div>
+    <h2>Notifications</h2>
+
+    <div class="crumb">
+        Everything that needs your attention
+    </div>
+</div>
+
+<div class="topbar-user">
+
+<div class="avatar">
+    {{ candidate.first_name|first|upper }}{{ candidate.last_name|first|upper }}
+</div>
+
+<b>
+    {{ candidate.first_name }}
+</b>
+
+</div>
+
+</div>
+
+
+<!-- NOTIFICATIONS -->
+
+<div class="section"
+     style="margin:26px 34px;box-shadow:none;border:none;background:transparent;padding:0;">
+
+
+<!-- DATABASE NOTIFICATIONS -->
+
+{% for notification in notifications %}
+
+<div class="notification fade-up">
+
+    <h3>
+        {{ notification.title }}
+    </h3>
+
+    <p>
+        {{ notification.message }}
+    </p>
+
+    <small>
+        {{ notification.created_at|timesince }} ago
+    </small>
+
+    <br><br>
+
+
+    {% if not notification.is_read %}
+
+    <a
+        href="{% url 'mark_notification_read' notification.id %}"
+        class="edit"
+        style="text-decoration:none;"
+    >
+        Mark as Read
+    </a>
+
+    {% else %}
+
+    <small>
+        ✓ Read
+    </small>
+
+    {% endif %}
+
+
+    <a
+        href="{% url 'delete_notification' notification.id %}"
+        class="delete"
+        style="text-decoration:none;"
+    >
+        Delete
+    </a>
+
+</div>
+
+{% empty %}
+
+
+<!-- NO NOTIFICATIONS -->
+
+<div class="notification fade-up">
+
+    <h3>
+        🔔 No Notifications
+    </h3>
+
+    <p>
+        You don't have any notifications right now.
+    </p>
+
+</div>
+
+{% endfor %}
+
+
+</div>
+
+
+<footer>
+© 2026 Smart Recruitment & Candidate Management System
+</footer>
+
+</div>
+
+
+</body>
+</html>

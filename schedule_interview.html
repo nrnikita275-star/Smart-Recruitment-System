@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Schedule Interview</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/dashboard-theme.css">
+</head>
+<body class="app-body">
+
+<div class="sidebar">
+<div class="brand"><span class="mark">🏢</span><span class="text">Smart<span class="accent">Recruit</span><span class="sub">Company</span></span></div>
+<div class="nav">
+<a href="/company/dashboard/" class="nav-link active"><span class="ic">🏠</span><span class="label">Dashboard</span></a>
+<a href="/company/post-job/" class="nav-link"><span class="ic">💼</span><span class="label">Post Job</span></a>
+</div>
+<div class="nav-foot">
+<a href="/" class="nav-link"><span class="ic">🚪</span><span class="label">Logout</span></a>
+</div>
+</div>
+
+<div class="main-panel">
+
+<div class="topbar">
+<div><h2>Schedule Interview</h2><div class="crumb">{{ application.candidate.first_name }} {{ application.candidate.last_name }} — {{ application.job.title }}</div></div>
+</div>
+
+{% if messages %}
+  {% for message in messages %}
+    <p style="color:red;padding:0 34px;">{{ message }}</p>
+  {% endfor %}
+{% endif %}
+
+<div class="section" style="max-width:600px;">
+
+<form method="POST" action="/application/{{ application.id }}/schedule/">
+{% csrf_token %}
+
+<label>Interview Date</label>
+<input type="date" name="interview_date" value="{{ interview.interview_date|date:'Y-m-d' }}" required>
+
+<label>Interview Time</label>
+<input type="time" name="interview_time" value="{{ interview.interview_time|time:'H:i' }}" required>
+
+<label>Mode</label>
+<select name="mode">
+<option value="Online" {% if interview.mode == "Online" %}selected{% endif %}>Online</option>
+<option value="Offline" {% if interview.mode == "Offline" %}selected{% endif %}>Offline</option>
+</select>
+
+<label>Meeting Link / Venue</label>
+<input type="text" name="meeting_link" value="{{ interview.meeting_link }}" placeholder="Google Meet link or office address">
+
+<br><br>
+<button type="submit">Save Interview</button>
+<a href="/company/dashboard/" style="margin-left:14px;color:#14504F;font-weight:600;">Cancel</a>
+
+</form>
+
+</div>
+
+<footer>© 2026 Smart Recruitment & Candidate Management System</footer>
+
+</div>
+
+</body>
+</html>

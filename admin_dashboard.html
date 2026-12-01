@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/dashboard-theme.css">
+</head>
+<body class="app-body">
+
+<div class="sidebar">
+<div class="brand"><span class="mark">🛡️</span><span class="text">Smart<span class="accent">Recruit</span><span class="sub">Admin Panel</span></span></div>
+<div class="nav">
+<a href="#" class="nav-link active"><span class="ic">📊</span><span class="label">Dashboard</span></a>
+<a href="#" class="nav-link"><span class="ic">👥</span><span class="label">Candidates</span></a>
+<a href="#" class="nav-link"><span class="ic">🏢</span><span class="label">Companies</span></a>
+<a href="#" class="nav-link"><span class="ic">💼</span><span class="label">Jobs</span></a>
+<a href="#" class="nav-link"><span class="ic">📄</span><span class="label">Applications</span></a>
+<a href="#" class="nav-link"><span class="ic">📅</span><span class="label">Interviews</span></a>
+<a href="#" class="nav-link"><span class="ic">⚙</span><span class="label">Settings</span></a>
+</div>
+<div class="nav-foot">
+<a href="#" class="nav-link" onclick="logout()"><span class="ic">🚪</span><span class="label">Logout</span></a>
+</div>
+</div>
+
+<div class="main-panel">
+
+<div class="topbar">
+<div><h2>Admin Dashboard</h2><div class="crumb">Overview of the platform</div></div>
+<div class="topbar-user">
+<div class="avatar">AD</div>
+<div><b>Administrator</b><small>Super Admin</small></div>
+</div>
+</div>
+
+<div class="cards">
+<div class="card fade-up"><h3>Total Candidates</h3><p>520</p></div>
+<div class="card fade-up" style="animation-delay:.05s"><h3>Total Companies</h3><p>65</p></div>
+<div class="card fade-up" style="animation-delay:.1s"><h3>Active Jobs</h3><p>124</p></div>
+<div class="card fade-up" style="animation-delay:.15s"><h3>Applications</h3><p>980</p></div>
+</div>
+
+<div class="section">
+<h2>Recent Candidates</h2>
+<br>
+<div class="table-wrap">
+<table>
+<tr><th>ID</th><th>Name</th><th>Qualification</th><th>Status</th><th>Action</th></tr>
+<tr>
+<td>101</td><td>Akash Reddy</td><td>B.Sc IT</td><td><span class="status applied">Active</span></td>
+<td><button class="edit">Edit</button><button class="delete">Delete</button></td>
+</tr>
+<tr>
+<td>102</td><td>Rahul Patil</td><td>BCA</td><td><span class="status applied">Active</span></td>
+<td><button class="edit">Edit</button><button class="delete">Delete</button></td>
+</tr>
+<tr>
+<td>103</td><td>Priya Sharma</td><td>MCA</td><td><span class="status applied">Active</span></td>
+<td><button class="edit">Edit</button><button class="delete">Delete</button></td>
+</tr>
+</table>
+</div>
+</div>
+
+<div class="section">
+<h2>Registered Companies</h2>
+<br>
+<div class="table-wrap">
+<table>
+<tr><th>Company</th><th>Location</th><th>Jobs Posted</th><th>Status</th></tr>
+<tr><td>TCS</td><td>Pune</td><td>18</td><td><span class="status applied">Active</span></td></tr>
+<tr><td>Infosys</td><td>Hyderabad</td><td>14</td><td><span class="status applied">Active</span></td></tr>
+<tr><td>Wipro</td><td>Bengaluru</td><td>22</td><td><span class="status applied">Active</span></td></tr>
+</table>
+</div>
+</div>
+
+<div class="section">
+<h2>Recent Job Posts</h2>
+<br>
+<div class="table-wrap">
+<table>
+<tr><th>Job Title</th><th>Company</th><th>Location</th><th>Applications</th></tr>
+<tr><td>Python Developer</td><td>TCS</td><td>Pune</td><td>85</td></tr>
+<tr><td>Java Developer</td><td>Infosys</td><td>Hyderabad</td><td>63</td></tr>
+<tr><td>Frontend Developer</td><td>Capgemini</td><td>Mumbai</td><td>49</td></tr>
+<tr><td>Full Stack Developer</td><td>Wipro</td><td>Bengaluru</td><td>102</td></tr>
+</table>
+</div>
+</div>
+
+<footer>© 2026 Smart Recruitment & Candidate Management System | Admin Panel</footer>
+
+</div>
+
+<script>
+
+let editButtons=document.querySelectorAll(".edit");
+
+editButtons.forEach(function(btn){
+
+btn.addEventListener("click",function(){
+
+alert("Record Updated Successfully.");
+
+});
+
+});
+
+let deleteButtons=document.querySelectorAll(".delete");
+
+deleteButtons.forEach(function(btn){
+
+btn.addEventListener("click",function(){
+
+let result=confirm("Are you sure you want to delete this record?");
+
+if(result){
+
+alert("Record Deleted Successfully.");
+
+}
+
+});
+
+});
+
+function logout(){
+
+let result=confirm("Are you sure you want to Logout?");
+
+if(result){
+
+window.location.href="index1.html";
+
+}
+
+}
+
+</script>
+
+</body>
+
+</html>

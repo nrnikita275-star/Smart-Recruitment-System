@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Candidate Dashboard</title>
+
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/dashboard-theme.css">
+</head>
+
+<body class="app-body">
+
+
+<!-- ================= SIDEBAR ================= -->
+
+<div class="sidebar">
+
+    <div class="brand">
+        <span class="mark">🚀</span>
+
+        <span class="text">
+            Smart<span class="accent">Recruit</span>
+            <span class="sub">Candidate</span>
+        </span>
+    </div>
+
+
+    <div class="nav">
+
+        <a href="{% url 'candidate_dashboard' %}"
+           class="nav-link active">
+
+            <span class="ic">🏠</span>
+            <span class="label">Dashboard</span>
+
+        </a>
+
+
+        <a href="{% url 'candidate_profile' %}"
+           class="nav-link">
+
+            <span class="ic">👤</span>
+            <span class="label">My Profile</span>
+
+        </a>
+
+
+        <a href="{% url 'upload_resume' %}"
+           class="nav-link">
+
+            <span class="ic">📄</span>
+            <span class="label">Upload Resume</span>
+
+        </a>
+
+
+        <a href="{% url 'job_list' %}"
+           class="nav-link">
+
+            <span class="ic">💼</span>
+            <span class="label">Available Jobs</span>
+
+        </a>
+
+
+        <a href="{% url 'applied_jobs' %}"
+           class="nav-link">
+
+            <span class="ic">📋</span>
+            <span class="label">Applied Jobs</span>
+
+        </a>
+
+
+        <a href="{% url 'interview_status' %}"
+           class="nav-link">
+
+            <span class="ic">📅</span>
+            <span class="label">Interview Status</span>
+
+        </a>
+
+
+        <a href="{% url 'notification' %}"
+           class="nav-link">
+
+            <span class="ic">🔔</span>
+            <span class="label">Notifications</span>
+
+        </a>
+
+    </div>
+
+
+    <div class="nav-foot">
+
+        <a href="{% url 'logout' %}"
+           class="nav-link">
+
+            <span class="ic">🚪</span>
+            <span class="label">Logout</span>
+
+        </a>
+
+    </div>
+
+</div>
+
+
+
+<!-- ================= MAIN PANEL ================= -->
+
+<div class="main-panel">
+
+
+    <!-- ================= TOP BAR ================= -->
+
+    <div class="topbar">
+
+        <div>
+
+            <h2>
+                Candidate Dashboard
+            </h2>
+
+            <div class="crumb">
+                Welcome back, let's find your next role
+            </div>
+
+        </div>
+
+
+        <div class="topbar-user">
+
+            <div class="avatar">
+
+                {{ candidate.first_name|first|upper }}{{ candidate.last_name|first|upper }}
+
+            </div>
+
+
+            <div>
+
+                <b>
+                    {{ candidate.first_name }}
+                    {{ candidate.last_name }} 👋
+                </b>
+
+                <small>
+                    {{ candidate.qualification|default:"Candidate" }}
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================= MESSAGES ================= -->
+
+    {% if messages %}
+
+        {% for message in messages %}
+
+            <p style="
+                color:green;
+                padding:0 34px;
+                font-weight:600;
+            ">
+                {{ message }}
+            </p>
+
+        {% endfor %}
+
+    {% endif %}
+
+
+
+    <!-- ================= STAT CARDS ================= -->
+
+    <div class="cards">
+
+
+        <!-- Applied Jobs -->
+
+        <div class="card fade-up">
+
+            <h3>
+                Applied Jobs
+            </h3>
+
+            <p>
+                {{ applied_count }}
+            </p>
+
+        </div>
+
+
+        <!-- Shortlisted -->
+
+        <div class="card fade-up"
+             style="animation-delay:.05s">
+
+            <h3>
+                Shortlisted
+            </h3>
+
+            <p>
+                {{ shortlisted_count }}
+            </p>
+
+        </div>
+
+
+        <!-- Skills -->
+
+        <div class="card fade-up"
+             style="animation-delay:.10s">
+
+            <h3>
+                Skills on File
+            </h3>
+
+            <p style="
+                font-size:15px;
+                line-height:1.5;
+            ">
+
+                {% if candidate.skills %}
+
+                    {{ candidate.skills }}
+
+                {% else %}
+
+                    No skills added yet
+
+                {% endif %}
+
+            </p>
+
+        </div>
+
+
+        <!-- Resume -->
+
+        <div class="card fade-up"
+             style="animation-delay:.15s">
+
+            <h3>
+                Resume Status
+            </h3>
+
+            <p>
+
+                {% if candidate.resume %}
+
+                    Uploaded ✅
+
+                {% else %}
+
+                    Not Uploaded
+
+                {% endif %}
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================= RECENT APPLICATIONS ================= -->
+
+    <div class="section">
+
+        <h2>
+            Recent Job Applications
+        </h2>
+
+        <br>
+
+
+        <div class="table-wrap">
+
+            <table>
+
+                <tr>
+
+                    <th>
+                        Company
+                    </th>
+
+                    <th>
+                        Job Role
+                    </th>
+
+                    <th>
+                        Status
+                    </th>
+
+                </tr>
+
+
+                {% for app in recent_applications %}
+
+                <tr>
+
+                    <td>
+
+                        {{ app.job.company.company_name }}
+
+                    </td>
+
+
+                    <td>
+
+                        {{ app.job.title }}
+
+                    </td>
+
+
+                    <td>
+
+                        <span class="status {{ app.status|lower }}">
+
+                            {{ app.status }}
+
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                {% empty %}
+
+                <tr>
+
+                    <td colspan="3"
+                        style="
+                            text-align:center;
+                            padding:25px;
+                        ">
+
+                        <div style="font-size:30px;">
+                            💼
+                        </div>
+
+                        <strong>
+                            No applications yet
+                        </strong>
+
+                        <p style="margin:8px 0 15px;">
+                            Start exploring available jobs
+                            and apply for a role that matches
+                            your skills.
+                        </p>
+
+                        <a href="{% url 'job_list' %}"
+                           class="nav-link"
+                           style="
+                               display:inline-block;
+                               background:#F5A623;
+                               color:#0E3A3B;
+                               padding:10px 20px;
+                               border-radius:8px;
+                               font-weight:700;
+                               text-decoration:none;
+                           ">
+
+                            Browse Jobs
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================= RESUME ================= -->
+
+    <div class="section">
+
+        <h2>
+            Resume
+        </h2>
+
+        <br>
+
+
+        {% if candidate.resume %}
+
+            <p>
+
+                Your resume is currently on file.
+
+            </p>
+
+
+            <p>
+
+                <a href="{{ candidate.resume.url }}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    📄 View Current Resume
+
+                </a>
+
+            </p>
+
+
+        {% else %}
+
+            <p>
+
+                You haven't uploaded a resume yet.
+
+                Upload your resume so companies can
+                review your profile.
+
+            </p>
+
+        {% endif %}
+
+
+        <br>
+
+
+        <a href="{% url 'upload_resume' %}"
+           class="nav-link"
+           style="
+               display:inline-block;
+               background:#F5A623;
+               color:#0E3A3B;
+               padding:10px 20px;
+               border-radius:8px;
+               font-weight:700;
+               text-decoration:none;
+           ">
+
+            {% if candidate.resume %}
+
+                Update Resume
+
+            {% else %}
+
+                Upload Resume
+
+            {% endif %}
+
+        </a>
+
+    </div>
+
+
+
+    <!-- ================= PROFILE SUMMARY ================= -->
+
+    <div class="section">
+
+        <h2>
+            Profile Summary
+        </h2>
+
+        <br>
+
+
+        <div style="
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+            gap:18px;
+        ">
+
+
+            <div>
+
+                <strong>
+                    Full Name
+                </strong>
+
+                <p>
+                    {{ candidate.first_name }}
+                    {{ candidate.last_name }}
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <strong>
+                    Email
+                </strong>
+
+                <p>
+                    {{ candidate.email }}
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <strong>
+                    Mobile
+                </strong>
+
+                <p>
+                    {{ candidate.mobile|default:"Not provided" }}
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <strong>
+                    Qualification
+                </strong>
+
+                <p>
+                    {{ candidate.qualification|default:"Not provided" }}
+                </p>
+
+            </div>
+
+
+        </div>
+
+
+        <br>
+
+
+        <a href="{% url 'candidate_profile' %}"
+           class="nav-link"
+           style="
+               display:inline-block;
+               background:#F5A623;
+               color:#0E3A3B;
+               padding:10px 20px;
+               border-radius:8px;
+               font-weight:700;
+               text-decoration:none;
+           ">
+
+            Edit Profile
+
+        </a>
+
+    </div>
+
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        © 2026 Smart Recruitment & Candidate Management System
+
+    </footer>
+
+
+</div>
+
+</body>
+</html>

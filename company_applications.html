@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Applications | SmartRecruit</title>
+
+    <link rel="stylesheet"
+          href="/static/style.css">
+
+    <link rel="stylesheet"
+          href="/static/dashboard-theme.css">
+
+</head>
+
+
+<body class="app-body">
+
+
+<!-- ================= SIDEBAR ================= -->
+
+<div class="sidebar">
+
+    <div class="brand">
+
+        <span class="mark">🏢</span>
+
+        <span class="text">
+            Smart<span class="accent">Recruit</span>
+            <span class="sub">Company</span>
+        </span>
+
+    </div>
+
+
+    <div class="nav">
+
+        <a href="{% url 'company_dashboard' %}"
+           class="nav-link">
+
+            <span class="ic">🏠</span>
+            <span class="label">Dashboard</span>
+
+        </a>
+
+
+        <a href="{% url 'post_job' %}"
+           class="nav-link">
+
+            <span class="ic">💼</span>
+            <span class="label">Post Job</span>
+
+        </a>
+
+
+        <a href="{% url 'company_applications' %}"
+           class="nav-link active">
+
+            <span class="ic">📄</span>
+            <span class="label">Applications</span>
+
+        </a>
+
+
+        <a href="{% url 'company_dashboard' %}"
+           class="nav-link">
+
+            <span class="ic">👥</span>
+            <span class="label">Candidates</span>
+
+        </a>
+
+
+        <a href="{% url 'company_dashboard' %}"
+           class="nav-link">
+
+            <span class="ic">📅</span>
+            <span class="label">Interviews</span>
+
+        </a>
+
+
+        <a href="{% url 'company_dashboard' %}"
+           class="nav-link">
+
+            <span class="ic">🔔</span>
+            <span class="label">Notifications</span>
+
+        </a>
+
+    </div>
+
+
+    <div class="nav-foot">
+
+        <a href="{% url 'logout' %}"
+           class="nav-link">
+
+            <span class="ic">🚪</span>
+            <span class="label">Logout</span>
+
+        </a>
+
+    </div>
+
+</div>
+
+
+
+<!-- ================= MAIN PANEL ================= -->
+
+<div class="main-panel">
+
+
+    <!-- TOPBAR -->
+
+    <div class="topbar">
+
+        <div>
+
+            <h2>
+                Applications
+            </h2>
+
+            <div class="crumb">
+                Manage candidate applications
+            </div>
+
+        </div>
+
+
+        <div class="topbar-user">
+
+            <div class="avatar">
+
+                {{ company.company_name|first|upper }}
+
+            </div>
+
+            <b>
+                {{ company.company_name }}
+            </b>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================= CONTENT ================= -->
+
+    <div class="section"
+         style="margin-left:34px;margin-right:34px;">
+
+
+        <div class="section-head">
+
+            <div>
+
+                <h2>
+                    Candidate Applications
+                </h2>
+
+                <p>
+                    Review candidates who applied
+                    to your posted jobs.
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <strong>
+                    {{ applications|length }}
+                </strong>
+
+                Applications
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ================= SEARCH ================= -->
+
+        <div style="
+            margin:20px 0;
+        ">
+
+            <input
+                type="text"
+                id="applicationSearch"
+                placeholder="Search candidate, job or skills..."
+                style="
+                    width:100%;
+                    max-width:500px;
+                    padding:12px 15px;
+                    border:1px solid #d8e0df;
+                    border-radius:8px;
+                    font-size:14px;
+                    box-sizing:border-box;
+                "
+            >
+
+        </div>
+
+
+
+        <!-- ================= APPLICATION TABLE ================= -->
+
+        <div style="
+            overflow-x:auto;
+        ">
+
+            <table
+                id="applicationsTable"
+                style="width:100%;"
+            >
+
+                <thead>
+
+                    <tr>
+
+                        <th>Candidate</th>
+
+                        <th>Job</th>
+
+                        <th>Qualification</th>
+
+                        <th>Skills</th>
+
+                        <th>Applied</th>
+
+                        <th>Status</th>
+
+                        <th>Actions</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+
+                    {% for application in applications %}
+
+                    <tr class="application-row">
+
+
+                        <!-- CANDIDATE -->
+
+                        <td>
+
+                            <strong>
+                                {{ application.candidate.first_name }}
+                                {{ application.candidate.last_name }}
+                            </strong>
+
+                            <br>
+
+                            <small>
+                                {{ application.candidate.email }}
+                            </small>
+
+                        </td>
+
+
+
+                        <!-- JOB -->
+
+                        <td>
+
+                            <strong>
+                                {{ application.job.title }}
+                            </strong>
+
+                            {% if application.job.location %}
+
+                                <br>
+
+                                <small>
+                                    {{ application.job.location }}
+                                </small>
+
+                            {% endif %}
+
+                        </td>
+
+
+
+                        <!-- QUALIFICATION -->
+
+                        <td>
+
+                            {{ application.candidate.qualification|default:"Not provided" }}
+
+                        </td>
+
+
+
+                        <!-- SKILLS -->
+
+                        <td>
+
+                            {{ application.candidate.skills|default:"Not provided" }}
+
+                        </td>
+
+
+
+                        <!-- APPLIED DATE -->
+
+                        <td>
+
+                            {{ application.applied_at|date:"d M Y" }}
+
+                            <br>
+
+                            <small>
+                                {{ application.applied_at|time:"h:i A" }}
+                            </small>
+
+                        </td>
+
+
+
+                        <!-- STATUS -->
+
+                        <td>
+
+                            {% if application.status == "Shortlisted" %}
+
+                                <span class="status-pill"
+                                      style="
+                                        background:#e9f7ef;
+                                        color:#18794e;
+                                      ">
+
+                                    Shortlisted
+
+                                </span>
+
+
+                            {% elif application.status == "Rejected" %}
+
+                                <span class="status-pill"
+                                      style="
+                                        background:#fff0f0;
+                                        color:#b42318;
+                                      ">
+
+                                    Rejected
+
+                                </span>
+
+
+                            {% elif application.status == "Interview Scheduled" %}
+
+                                <span class="status-pill"
+                                      style="
+                                        background:#eef4ff;
+                                        color:#2457a6;
+                                      ">
+
+                                    Interview Scheduled
+
+                                </span>
+
+
+                            {% else %}
+
+                                <span class="status-pill"
+                                      style="
+                                        background:#f2f4f7;
+                                        color:#475467;
+                                      ">
+
+                                    {{ application.status }}
+
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+
+                        <!-- ACTIONS -->
+
+                        <td>
+
+                            {% if application.status == "Applied" %}
+
+                                <div style="
+                                    display:flex;
+                                    gap:7px;
+                                    flex-wrap:wrap;
+                                ">
+
+
+                                    <a
+                                        href="{% url 'shortlist_application' application.id %}"
+                                        onclick="return confirm('Shortlist this candidate?');"
+                                        style="
+                                            text-decoration:none;
+                                            padding:7px 10px;
+                                            border-radius:6px;
+                                            background:#e9f7ef;
+                                            color:#18794e;
+                                            font-size:13px;
+                                            font-weight:600;
+                                        "
+                                    >
+
+                                        Shortlist
+
+                                    </a>
+
+
+                                    <a
+                                        href="{% url 'reject_application' application.id %}"
+                                        onclick="return confirm('Reject this application?');"
+                                        style="
+                                            text-decoration:none;
+                                            padding:7px 10px;
+                                            border-radius:6px;
+                                            background:#fff0f0;
+                                            color:#b42318;
+                                            font-size:13px;
+                                            font-weight:600;
+                                        "
+                                    >
+
+                                        Reject
+
+                                    </a>
+
+                                </div>
+
+
+                            {% elif application.status == "Shortlisted" %}
+
+                                <a
+                                    href="{% url 'schedule_interview' application.id %}"
+                                    style="
+                                        text-decoration:none;
+                                        padding:7px 10px;
+                                        border-radius:6px;
+                                        background:#eef4ff;
+                                        color:#2457a6;
+                                        font-size:13px;
+                                        font-weight:600;
+                                    "
+                                >
+
+                                    Schedule Interview
+
+                                </a>
+
+
+                            {% elif application.status == "Interview Scheduled" %}
+
+                                <span style="
+                                    color:#687076;
+                                    font-size:13px;
+                                ">
+
+                                    Interview Scheduled
+
+                                </span>
+
+
+                            {% else %}
+
+                                <span style="
+                                    color:#687076;
+                                    font-size:13px;
+                                ">
+
+                                    No actions
+
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                    </tr>
+
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td colspan="7"
+                            style="
+                                text-align:center;
+                                padding:50px 20px;
+                            ">
+
+                            <h3>
+                                No applications yet
+                            </h3>
+
+                            <p>
+                                Applications from candidates
+                                will appear here when they
+                                apply for your jobs.
+                            </p>
+
+
+                            <a
+                                href="{% url 'post_job' %}"
+                                style="
+                                    display:inline-block;
+                                    margin-top:10px;
+                                    padding:10px 18px;
+                                    border-radius:7px;
+                                    text-decoration:none;
+                                "
+                            >
+
+                                Post a Job
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+
+        <!-- ================= NO SEARCH RESULTS ================= -->
+
+        <div
+            id="noSearchResults"
+            style="
+                display:none;
+                text-align:center;
+                padding:35px;
+            "
+        >
+
+            <h3>
+                No matching applications
+            </h3>
+
+            <p>
+                Try searching with a different
+                candidate name, job title or skill.
+            </p>
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        © 2026 Smart Recruitment & Candidate Management System
+
+    </footer>
+
+
+</div>
+
+
+
+<!-- ================= SEARCH SCRIPT ================= -->
+
+<script>
+
+const searchInput =
+    document.getElementById("applicationSearch");
+
+const rows =
+    document.querySelectorAll(".application-row");
+
+const noResults =
+    document.getElementById("noSearchResults");
+
+
+searchInput.addEventListener("input", function () {
+
+    const searchValue =
+        this.value.toLowerCase().trim();
+
+    let visibleRows = 0;
+
+
+    rows.forEach(function (row) {
+
+        const rowText =
+            row.innerText.toLowerCase();
+
+
+        if (rowText.includes(searchValue)) {
+
+            row.style.display = "";
+            visibleRows++;
+
+        } else {
+
+            row.style.display = "none";
+
+        }
+
+    });
+
+
+    if (searchValue !== "" && visibleRows === 0) {
+
+        noResults.style.display = "block";
+
+    } else {
+
+        noResults.style.display = "none";
+
+    }
+
+});
+
+</script>
+
+
+</body>
+
+</html>

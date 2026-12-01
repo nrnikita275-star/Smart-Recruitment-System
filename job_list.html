@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Available Jobs</title>
+
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/dashboard-theme.css">
+</head>
+
+
+<body class="app-body">
+
+
+<!-- ================= SIDEBAR ================= -->
+
+<div class="sidebar">
+
+    <div class="brand">
+
+        <span class="mark">🚀</span>
+
+        <span class="text">
+            Smart<span class="accent">Recruit</span>
+            <span class="sub">Candidate</span>
+        </span>
+
+    </div>
+
+
+    <div class="nav">
+
+        <a href="{% url 'candidate_dashboard' %}"
+           class="nav-link">
+
+            <span class="ic">🏠</span>
+            <span class="label">Dashboard</span>
+
+        </a>
+
+
+        <a href="{% url 'candidate_profile' %}"
+           class="nav-link">
+
+            <span class="ic">👤</span>
+            <span class="label">My Profile</span>
+
+        </a>
+
+
+        <a href="{% url 'upload_resume' %}"
+           class="nav-link">
+
+            <span class="ic">📄</span>
+            <span class="label">Upload Resume</span>
+
+        </a>
+
+
+        <a href="{% url 'job_list' %}"
+           class="nav-link active">
+
+            <span class="ic">💼</span>
+            <span class="label">Available Jobs</span>
+
+        </a>
+
+
+        <a href="{% url 'applied_jobs' %}"
+           class="nav-link">
+
+            <span class="ic">📋</span>
+            <span class="label">Applied Jobs</span>
+
+        </a>
+
+
+        <a href="{% url 'interview_status' %}"
+           class="nav-link">
+
+            <span class="ic">📅</span>
+            <span class="label">Interview Status</span>
+
+        </a>
+
+
+        <a href="{% url 'notification' %}"
+           class="nav-link">
+
+            <span class="ic">🔔</span>
+            <span class="label">Notifications</span>
+
+        </a>
+
+    </div>
+
+
+    <div class="nav-foot">
+
+        <a href="{% url 'logout' %}"
+           class="nav-link">
+
+            <span class="ic">🚪</span>
+            <span class="label">Logout</span>
+
+        </a>
+
+    </div>
+
+</div>
+
+
+
+<!-- ================= MAIN PANEL ================= -->
+
+<div class="main-panel">
+
+
+    <!-- ================= TOP BAR ================= -->
+
+    <div class="topbar">
+
+        <div>
+
+            <h2>
+                Available Jobs
+            </h2>
+
+            <div class="crumb">
+                Find roles that match your skills
+            </div>
+
+        </div>
+
+
+        <div class="topbar-user">
+
+            <div class="avatar">
+
+                {{ request.session.candidate_name|first|upper }}
+
+            </div>
+
+
+            <div>
+
+                <b>
+                    {{ request.session.candidate_name }}
+                </b>
+
+                <small>
+                    Candidate
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================= JOB SECTION ================= -->
+
+    <div class="section"
+         style="
+             margin:26px 34px;
+         ">
+
+
+        <!-- ================= MESSAGES ================= -->
+
+        {% if messages %}
+
+            {% for message in messages %}
+
+                <p style="
+                    padding:10px 14px;
+                    border-radius:8px;
+                    margin-bottom:12px;
+                    color:#0E3A3B;
+                    background:#eef7f5;
+                    font-weight:600;
+                ">
+
+                    {{ message }}
+
+                </p>
+
+            {% endfor %}
+
+        {% endif %}
+
+
+
+        <!-- ================= SEARCH ================= -->
+
+        <div class="search-box">
+
+            <input
+                type="text"
+                id="searchJob"
+                placeholder="🔍 Search jobs by title or company..."
+            >
+
+        </div>
+
+
+
+        <!-- ================= JOBS ================= -->
+
+        <div class="jobs"
+             id="jobsContainer">
+
+
+            {% for item in job_data %}
+
+            <div class="job-card fade-up"
+                 data-search="
+                    {{ item.job.title|lower }}
+                    {{ item.job.company.company_name|lower }}
+                ">
+
+
+                <!-- JOB TITLE -->
+
+                <h3>
+
+                    {{ item.job.title }}
+
+                </h3>
+
+
+
+                <!-- COMPANY -->
+
+                <p>
+
+                    <b>
+                        Company:
+                    </b>
+
+                    {{ item.job.company.company_name }}
+
+                </p>
+
+
+
+                <!-- LOCATION -->
+
+                <p>
+
+                    <b>
+                        Location:
+                    </b>
+
+                    {% if item.job.location %}
+
+                        📍 {{ item.job.location }}
+
+                    {% else %}
+
+                        Not specified
+
+                    {% endif %}
+
+                </p>
+
+
+
+                <!-- SALARY -->
+
+                <p>
+
+                    <b>
+                        Salary:
+                    </b>
+
+                    {% if item.job.salary %}
+
+                        {{ item.job.salary }}
+
+                    {% else %}
+
+                        Not specified
+
+                    {% endif %}
+
+                </p>
+
+
+
+                <!-- JOB TYPE -->
+
+                <p>
+
+                    <b>
+                        Type:
+                    </b>
+
+                    {% if item.job.job_type %}
+
+                        {{ item.job.job_type }}
+
+                    {% else %}
+
+                        Not specified
+
+                    {% endif %}
+
+                </p>
+
+
+
+                <!-- POSTED DATE -->
+
+                <p>
+
+                    <b>
+                        Posted:
+                    </b>
+
+                    {{ item.job.posted_at|timesince }} ago
+
+                </p>
+
+
+
+                <!-- DESCRIPTION -->
+
+                <div style="
+                    margin:14px 0;
+                    line-height:1.6;
+                ">
+
+                    {{ item.job.description }}
+
+                </div>
+
+
+
+                <!-- SKILL MATCH -->
+
+                {% if item.match is not None %}
+
+                    <p style="
+                        color:#0B6E8F;
+                        font-weight:bold;
+                    ">
+
+                        🎯
+                        {{ item.match }}% Match for you
+
+                    </p>
+
+                {% else %}
+
+                    <p style="
+                        color:#587170;
+                        font-size:14px;
+                    ">
+
+                        💡 Login as a candidate to see
+                        your skill match.
+
+                    </p>
+
+                {% endif %}
+
+
+
+                <!-- APPLY -->
+
+                <a
+                    href="{% url 'apply_job' item.job.id %}"
+                    class="apply-btn"
+                    onclick="return confirmApply();"
+                >
+
+                    Apply Now
+
+                </a>
+
+
+            </div>
+
+
+            {% empty %}
+
+
+            <!-- ================= NO JOBS ================= -->
+
+            <div class="job-card fade-up"
+                 style="
+                    text-align:center;
+                    width:100%;
+                 ">
+
+
+                <div style="
+                    font-size:45px;
+                    margin-bottom:10px;
+                ">
+
+                    💼
+
+                </div>
+
+
+                <h3>
+                    No Jobs Available
+                </h3>
+
+
+                <p>
+                    There are currently no jobs posted.
+                    Please check back later.
+                </p>
+
+
+            </div>
+
+            {% endfor %}
+
+
+            <!-- SEARCH EMPTY STATE -->
+
+            <div
+                id="noSearchResults"
+                style="
+                    display:none;
+                    text-align:center;
+                    padding:35px;
+                "
+            >
+
+                <div style="
+                    font-size:40px;
+                ">
+
+                    🔍
+
+                </div>
+
+
+                <h3>
+                    No Matching Jobs
+                </h3>
+
+
+                <p>
+                    Try searching with a different
+                    job title or company name.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        © 2026 Smart Recruitment & Candidate Management System
+
+    </footer>
+
+
+</div>
+
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+const searchInput =
+    document.getElementById("searchJob");
+
+const jobCards =
+    document.querySelectorAll(".job-card");
+
+const noSearchResults =
+    document.getElementById("noSearchResults");
+
+
+searchInput.addEventListener("input", function () {
+
+    const value =
+        this.value.trim().toLowerCase();
+
+    let visibleJobs = 0;
+
+
+    jobCards.forEach(function (card) {
+
+        const searchText =
+            card.getAttribute("data-search");
+
+
+        if (!searchText) {
+            return;
+        }
+
+
+        if (searchText.includes(value)) {
+
+            card.style.display = "";
+
+            visibleJobs++;
+
+        } else {
+
+            card.style.display = "none";
+
+        }
+
+    });
+
+
+    if (value !== "" && visibleJobs === 0) {
+
+        noSearchResults.style.display = "block";
+
+    } else {
+
+        noSearchResults.style.display = "none";
+
+    }
+
+});
+
+
+function confirmApply() {
+
+    return confirm(
+        "Are you sure you want to apply for this job?"
+    );
+
+}
+
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,166 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Figtree:wght@400;500;600;700&display=swap');
+
+/* Dashboard theme: applies to all pages using body.app-body
+   Palette: ink #0E3A3B, ink-2 #14504F, saffron #F5A623, paper #F7F9F8, line #D5E2DE */
+
+body.app-body{
+  font-family:"Figtree","Segoe UI",Arial,sans-serif;
+  background:#F7F9F8;
+  margin:0;
+  display:flex;
+}
+
+/* ---------- SIDEBAR ---------- */
+.sidebar{
+  background:#0E3A3B;
+  width:250px;
+  min-height:100vh;
+  padding:24px 0;
+  display:flex;
+  flex-direction:column;
+  position:sticky;
+  top:0;
+}
+.sidebar .brand{
+  display:flex;align-items:center;gap:10px;
+  padding:0 24px 26px;margin-bottom:10px;
+  border-bottom:1px solid rgba(255,255,255,.12);
+}
+.sidebar .brand .mark{font-size:22px}
+.sidebar .brand .text{
+  font-family:"Bricolage Grotesque","Segoe UI",Arial,sans-serif;
+  font-weight:800;font-size:18px;color:#fff;line-height:1.15;
+}
+.sidebar .brand .accent{color:#F5A623}
+.sidebar .brand .sub{display:block;font-family:"Figtree",Arial,sans-serif;font-weight:500;font-size:11px;letter-spacing:.06em;color:#8FB6AE;text-transform:uppercase}
+
+.sidebar .nav{display:flex;flex-direction:column;gap:2px;padding:6px 12px;flex:1}
+.sidebar .nav-link{
+  display:flex;align-items:center;gap:12px;
+  padding:11px 14px;border-radius:8px;
+  color:#CFE3DD;text-decoration:none;font-size:14.5px;font-weight:500;
+  transition:background .15s,color .15s;
+}
+.sidebar .nav-link .ic{font-size:16px;width:20px;text-align:center}
+.sidebar .nav-link:hover{background:rgba(255,255,255,.06);color:#fff}
+.sidebar .nav-link.active{background:#F5A623;color:#0E3A3B;font-weight:700}
+
+.sidebar .nav-foot{padding:12px}
+.sidebar .nav-foot .nav-link{color:#F3B48A}
+.sidebar .nav-foot .nav-link:hover{background:rgba(245,166,35,.14);color:#F5A623}
+
+/* ---------- MAIN PANEL ---------- */
+.main-panel{flex:1;min-width:0}
+
+.topbar{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  padding:28px 34px 8px;flex-wrap:wrap;gap:12px;
+}
+.topbar h2{
+  font-family:"Bricolage Grotesque","Segoe UI",Arial,sans-serif;
+  font-weight:800;font-size:1.6rem;color:#0E3A3B;margin:0 0 4px;letter-spacing:-.01em;
+}
+.topbar .crumb{color:#587170;font-size:14px}
+.topbar-user{display:flex;align-items:center;gap:10px;color:#18302F;font-weight:600}
+.topbar-user .avatar{
+  width:38px;height:38px;border-radius:50%;background:#14504F;color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;
+}
+
+/* ---------- STAT CARDS ---------- */
+.cards{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:16px;padding:16px 34px;
+}
+.card{
+  background:#fff;border:1px solid #D5E2DE;border-radius:10px;
+  padding:20px 22px;
+}
+.card h3{
+  font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;
+  color:#587170;margin:0 0 8px;
+}
+.card p{
+  font-family:"Bricolage Grotesque","Segoe UI",Arial,sans-serif;
+  font-weight:800;font-size:1.9rem;color:#0E3A3B;margin:0;
+}
+
+/* ---------- SECTIONS + TABLES ---------- */
+.section{padding:14px 34px 30px}
+.section h2{
+  font-family:"Bricolage Grotesque","Segoe UI",Arial,sans-serif;
+  font-weight:800;font-size:1.2rem;color:#0E3A3B;margin:0;letter-spacing:-.01em;
+}
+
+.search-box input,
+.section input[type="text"],
+.section input[type="file"]{
+  padding:11px 14px;border:1px solid #C4D6D1;border-radius:8px;
+  font-family:inherit;font-size:14px;background:#fff;color:#18302F;
+}
+.search-box input:focus,.section input:focus{outline:none;border-color:#14504F;box-shadow:0 0 0 3px rgba(20,80,79,.15)}
+
+.table-wrap{overflow-x:auto;border:1px solid #D5E2DE;border-radius:10px;margin-top:14px}
+table{width:100%;border-collapse:collapse;background:#fff}
+table th{
+  background:#0E3A3B;color:#fff;text-align:left;
+  padding:13px 16px;font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;
+  white-space:nowrap;
+}
+table td{
+  padding:14px 16px;border-bottom:1px solid #E8EFEC;color:#18302F;font-size:14.5px;
+}
+table tr:last-child td{border-bottom:0}
+table tr:hover td{background:#F7F9F8}
+
+/* status badges */
+.status{padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:700}
+.status.applied{background:#DCEEE8;color:#14504F}
+.status.interview{background:#FBE3B4;color:#8A5A0E}
+.status.shortlisted{background:#D6F0D9;color:#1F7A34}
+.status.rejected{background:#F6D9D6;color:#B23A2E}
+
+/* action buttons/links inside tables */
+table button,
+.section button,
+table a.shortlist, table a.reject{
+  border:0;border-radius:6px;padding:7px 14px;font-size:13px;font-weight:700;
+  cursor:pointer;text-decoration:none;display:inline-block;margin-right:6px;
+}
+table button{background:#14504F;color:#fff}
+table a.shortlist,.shortlist{background:#1F7A34;color:#fff}
+table a.reject,.reject{background:#B23A2E;color:#fff}
+.section > button,button[onclick]{background:#F5A623;color:#0E3A3B}
+
+/* generic form elements on dashboard pages (post job, upload resume, profile) */
+.section input:not([type="text"]):not([type="file"]),
+.section textarea,
+.section select{
+  width:100%;max-width:520px;box-sizing:border-box;
+  padding:12px 14px;margin-bottom:14px;border:1px solid #C4D6D1;border-radius:8px;
+  font-family:inherit;font-size:14.5px;background:#fff;color:#18302F;
+}
+.section textarea{min-height:110px;resize:vertical}
+.section .row{display:flex;gap:14px;max-width:520px}
+.section .row>*{flex:1;min-width:0}
+.section form button[type="submit"]{
+  background:#F5A623;color:#0E3A3B;border:0;padding:13px 30px;
+  border-radius:8px;font-weight:700;font-size:15px;cursor:pointer;
+}
+.section form button[type="submit"]:hover{background:#E39510}
+
+footer{
+  text-align:center;padding:22px;color:#587170;font-size:13px;
+  border-top:1px solid #D5E2DE;margin-top:10px;
+}
+
+/* ---------- MOBILE ---------- */
+@media(max-width:900px){
+  body.app-body{flex-direction:column}
+  .sidebar{width:100%;min-height:auto;position:static;flex-direction:row;overflow-x:auto;padding:14px}
+  .sidebar .brand{border:0;padding:0 14px 0 0;margin:0}
+  .sidebar .nav{flex-direction:row;padding:0 0 0 10px}
+  .sidebar .nav-link{white-space:nowrap}
+  .sidebar .nav-foot{display:none}
+  .topbar,.cards,.section{padding-left:18px;padding-right:18px}
+}

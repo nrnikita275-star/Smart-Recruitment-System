@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Candidate Login</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/corporate.css">
+</head>
+<body>
+
+<div class="auth-nav">
+  <div class="logo">Smart<span>Recruit</span></div>
+  <div>
+    <a href="/">Home</a>
+    <a href="/candidate/register/">Register</a>
+  </div>
+</div>
+
+<div class="auth-wrap">
+
+  <div class="auth-visual">
+    <h2>Your next opportunity is waiting.</h2>
+    <p>Build your profile, apply to curated jobs, and track every interview — all from one dashboard.</p>
+    <div class="badge-row">
+      <span class="badge">💼 500+ Jobs</span>
+      <span class="badge">📄 Resume Builder</span>
+      <span class="badge">📅 Interview Tracker</span>
+    </div>
+  </div>
+
+  <div class="auth-form-side">
+    <div class="login-box">
+
+      <h2>Candidate Login</h2>
+
+      {% if messages %}
+  {% for message in messages %}
+    <p style="color:red;">{{ message }}</p>
+  {% endfor %}
+{% endif %}
+
+<form method="POST" action="/candidate/login/">
+{% csrf_token %}
+    <input type="email" name="email" placeholder="Enter Email" required>
+    <input type="password" name="password" placeholder="Enter Password" required>
+    <button type="submit" class="btn-block">Login</button>
+</form>
+
+      <div class="links">
+        <a href="#">Forgot Password?</a>
+        <a href="/candidate/register/">New Candidate? Register Here</a>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<footer>
+© 2026 Smart Recruitment System
+</footer>
+
+
+</body>
+</html>

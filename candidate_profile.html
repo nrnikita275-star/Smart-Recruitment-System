@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Candidate Profile</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="/static/dashboard-theme.css">
+</head>
+
+
+<body class="app-body">
+
+
+<!-- ================= SIDEBAR ================= -->
+
+<div class="sidebar">
+
+    <div class="brand">
+
+        <span class="mark">🚀</span>
+
+        <span class="text">
+            Smart<span class="accent">Recruit</span>
+            <span class="sub">Candidate</span>
+        </span>
+
+    </div>
+
+
+    <div class="nav">
+
+        <a href="{% url 'candidate_dashboard' %}"
+           class="nav-link">
+
+            <span class="ic">🏠</span>
+            <span class="label">Dashboard</span>
+
+        </a>
+
+
+        <a href="{% url 'candidate_profile' %}"
+           class="nav-link active">
+
+            <span class="ic">👤</span>
+            <span class="label">My Profile</span>
+
+        </a>
+
+
+        <a href="{% url 'upload_resume' %}"
+           class="nav-link">
+
+            <span class="ic">📄</span>
+            <span class="label">Upload Resume</span>
+
+        </a>
+
+
+        <a href="{% url 'job_list' %}"
+           class="nav-link">
+
+            <span class="ic">💼</span>
+            <span class="label">Available Jobs</span>
+
+        </a>
+
+
+        <a href="{% url 'applied_jobs' %}"
+           class="nav-link">
+
+            <span class="ic">📋</span>
+            <span class="label">Applied Jobs</span>
+
+        </a>
+
+
+        <a href="{% url 'interview_status' %}"
+           class="nav-link">
+
+            <span class="ic">📅</span>
+            <span class="label">Interview Status</span>
+
+        </a>
+
+
+        <a href="{% url 'notification' %}"
+           class="nav-link">
+
+            <span class="ic">🔔</span>
+            <span class="label">Notifications</span>
+
+        </a>
+
+    </div>
+
+
+    <div class="nav-foot">
+
+        <a href="{% url 'logout' %}"
+           class="nav-link">
+
+            <span class="ic">🚪</span>
+            <span class="label">Logout</span>
+
+        </a>
+
+    </div>
+
+</div>
+
+
+
+<!-- ================= MAIN PANEL ================= -->
+
+<div class="main-panel">
+
+
+    <!-- ================= TOP BAR ================= -->
+
+    <div class="topbar">
+
+        <div>
+
+            <h2>
+                Candidate Profile
+            </h2>
+
+            <div class="crumb">
+                Keep your details up to date
+            </div>
+
+        </div>
+
+
+        <div class="topbar-user">
+
+            <div class="avatar">
+
+                {{ candidate.first_name|first|upper }}{{ candidate.last_name|first|upper }}
+
+            </div>
+
+
+            <div>
+
+                <b>
+                    {{ candidate.first_name }}
+                    {{ candidate.last_name }}
+                </b>
+
+                <small>
+                    {{ candidate.qualification|default:"Candidate" }}
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================= MESSAGES ================= -->
+
+    {% if messages %}
+
+        <div style="padding:0 34px;">
+
+            {% for message in messages %}
+
+                <p style="
+                    color:green;
+                    font-weight:600;
+                    padding:10px 14px;
+                    background:#eef7f5;
+                    border-radius:8px;
+                ">
+
+                    {{ message }}
+
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+    {% endif %}
+
+
+
+    <!-- ================= PROFILE CARD ================= -->
+
+    <div class="profile-card">
+
+
+        <!-- PROFILE HEADER -->
+
+        <div class="profile-top">
+
+
+            {% if candidate.profile_photo %}
+
+                <img
+                    src="{{ candidate.profile_photo.url }}"
+                    alt="Profile Photo"
+                    style="
+                        width:130px;
+                        height:130px;
+                        border-radius:50%;
+                        object-fit:cover;
+                    "
+                >
+
+            {% else %}
+
+                <div style="
+                    width:130px;
+                    height:130px;
+                    border-radius:50%;
+                    display:flex;
+                    align-items:center;
+                    justify-content:center;
+                    font-size:42px;
+                    font-weight:700;
+                    background:#e9f3f3;
+                    color:#0E3A3B;
+                ">
+
+                    {{ candidate.first_name|first|upper }}{{ candidate.last_name|first|upper }}
+
+                </div>
+
+            {% endif %}
+
+
+            <div>
+
+                <h2>
+                    {{ candidate.first_name }}
+                    {{ candidate.last_name }}
+                </h2>
+
+
+                <p>
+                    {{ candidate.qualification|default:"Qualification not set" }}
+                </p>
+
+
+                <p>
+
+                    {% if candidate.skills %}
+
+                        {{ candidate.skills }}
+
+                    {% else %}
+
+                        Skills not added yet
+
+                    {% endif %}
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ================= PROFILE FORM ================= -->
+
+        <form
+            method="POST"
+            action="{% url 'candidate_profile' %}"
+            enctype="multipart/form-data"
+        >
+
+            {% csrf_token %}
+
+
+            <!-- NAME -->
+
+            <div class="form-group">
+
+                <input
+                    type="text"
+                    name="first_name"
+                    value="{{ candidate.first_name }}"
+                    placeholder="First Name"
+                    required
+                >
+
+
+                <input
+                    type="text"
+                    name="last_name"
+                    value="{{ candidate.last_name }}"
+                    placeholder="Last Name"
+                    required
+                >
+
+            </div>
+
+
+
+            <!-- EMAIL + MOBILE -->
+
+            <div class="form-group">
+
+                <input
+                    type="email"
+                    value="{{ candidate.email }}"
+                    disabled
+                    title="Email cannot be changed"
+                >
+
+
+                <input
+                    type="text"
+                    name="mobile"
+                    value="{{ candidate.mobile }}"
+                    placeholder="Mobile Number"
+                >
+
+            </div>
+
+
+
+            <!-- QUALIFICATION + SKILLS -->
+
+            <div class="form-group">
+
+                <input
+                    type="text"
+                    name="qualification"
+                    value="{{ candidate.qualification }}"
+                    placeholder="Qualification"
+                >
+
+
+                <input
+                    type="text"
+                    name="skills"
+                    value="{{ candidate.skills }}"
+                    placeholder="Skills (comma separated)"
+                >
+
+            </div>
+
+
+
+            <!-- ADDRESS -->
+
+            <textarea
+                name="address"
+                placeholder="Address"
+                rows="4"
+            >{{ candidate.address }}</textarea>
+
+
+            <br><br>
+
+
+
+            <!-- PROFILE PHOTO -->
+
+            <label style="
+                display:block;
+                margin-bottom:8px;
+                font-weight:600;
+            ">
+
+                Profile Photo
+
+            </label>
+
+
+            <input
+                type="file"
+                name="profile_photo"
+                accept="image/*"
+                style="margin-bottom:16px;"
+            >
+
+
+            {% if candidate.profile_photo %}
+
+                <p style="
+                    font-size:13px;
+                    margin-top:0;
+                ">
+
+                    Current profile photo is uploaded.
+                    Choose a new image to replace it.
+
+                </p>
+
+            {% else %}
+
+                <p style="
+                    font-size:13px;
+                    margin-top:0;
+                ">
+
+                    No profile photo uploaded yet.
+
+                </p>
+
+            {% endif %}
+
+
+
+            <!-- ================= ACTION BUTTONS ================= -->
+
+            <div class="btn-group profile-actions">
+
+                <button
+                    type="submit"
+                    class="save"
+                >
+
+                    💾 Save Profile
+
+                </button>
+
+
+                <a
+                    href="{% url 'candidate_dashboard' %}"
+                    class="back-btn"
+                    style="text-decoration:none;"
+                >
+
+                    🏠 Dashboard
+
+                </a>
+
+            </div>
+
+
+        </form>
+
+    </div>
+
+
+
+    <!-- ================= ACCOUNT INFORMATION ================= -->
+
+    <div class="section">
+
+        <h2>
+            Account Information
+        </h2>
+
+        <br>
+
+
+        <div style="
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+            gap:20px;
+        ">
+
+
+            <div>
+
+                <strong>
+                    Email
+                </strong>
+
+                <p>
+                    {{ candidate.email }}
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <strong>
+                    Mobile
+                </strong>
+
+                <p>
+                    {{ candidate.mobile|default:"Not provided" }}
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <strong>
+                    Gender
+                </strong>
+
+                <p>
+                    {{ candidate.gender|default:"Not provided" }}
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <strong>
+                    Date of Birth
+                </strong>
+
+                <p>
+
+                    {% if candidate.dob %}
+
+                        {{ candidate.dob|date:"d M Y" }}
+
+                    {% else %}
+
+                        Not provided
+
+                    {% endif %}
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        © 2026 Smart Recruitment & Candidate Management System
+
+    </footer>
+
+
+</div>
+
+
+</body>
+</html>

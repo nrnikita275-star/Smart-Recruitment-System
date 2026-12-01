@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartRecruit | Smart Recruitment &amp; Candidate Management System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0E3A3B;
+  --ink-2:#14504F;
+  --saffron:#F5A623;
+  --saffron-dark:#E39510;
+  --paper:#F7F9F8;
+  --mint:#DCEEE8;
+  --text:#18302F;
+  --muted:#587170;
+  --line:#D5E2DE;
+  --display:"Bricolage Grotesque","Segoe UI",Arial,sans-serif;
+  --body:"Figtree","Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--text);background:var(--paper);line-height:1.6;font-size:17px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--saffron);outline-offset:3px}
+
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+
+/* ---------- HERO (nav + hero share one dark surface) ---------- */
+.hero-shell{background:var(--ink);color:#fff}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.logo{font-family:var(--display);font-weight:800;font-size:23px;text-decoration:none;display:flex;align-items:center;gap:10px;color:#fff}
+.logo i{width:14px;height:14px;background:var(--saffron);border-radius:3px;display:inline-block;transform:rotate(45deg)}
+.nav-links{display:flex;gap:30px}
+.nav-links a{text-decoration:none;color:#CFE3DD;font-weight:500;font-size:15px}
+.nav-links a:hover{color:var(--saffron)}
+
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:56px 0 96px}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(2.4rem,5.2vw,4.1rem);line-height:1.04;letter-spacing:-.025em;margin-bottom:22px}
+.hero p.lead{font-size:1.15rem;color:#CFE3DD;max-width:33rem;margin-bottom:34px}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:26px}
+.btn{display:inline-block;padding:15px 28px;border-radius:8px;font-weight:600;text-decoration:none;font-size:1rem;border:2px solid transparent;transition:background .15s,color .15s,border-color .15s}
+.btn-primary{background:var(--saffron);color:var(--ink)}
+.btn-primary:hover{background:var(--saffron-dark)}
+.btn-ghost{border-color:rgba(255,255,255,.55);color:#fff}
+.btn-ghost:hover{background:#fff;color:var(--ink)}
+.signin{font-size:.95rem;color:#9FC2BA}
+.signin a{color:#fff;font-weight:600;margin-left:14px;text-underline-offset:4px}
+
+.scene{width:100%;height:auto;display:block}
+.pill-pop{animation:pop .7s .5s both cubic-bezier(.2,1.4,.4,1);transform-origin:411px 130px}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+
+/* ---------- HOW IT WORKS ---------- */
+.section{padding:88px 0}
+.section h2{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.1;letter-spacing:-.02em;color:var(--ink);margin-bottom:14px}
+.section .sub{color:var(--muted);max-width:38rem;margin-bottom:48px}
+
+.tracks{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--ink)}
+.track{padding:34px 40px 10px 0}
+.track + .track{padding:34px 0 10px 40px;border-left:1px solid var(--line)}
+.track h3{font-family:var(--display);font-size:1.35rem;color:var(--ink);margin-bottom:22px}
+.track ol{list-style:none;counter-reset:s}
+.track li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:6px 14px;padding:0 0 24px}
+.track li::before{content:counter(s);font-family:var(--display);font-weight:800;font-size:2rem;line-height:1;color:var(--saffron-dark)}
+.track li b{display:block;font-size:1.08rem;color:var(--text)}
+.track li span{color:var(--muted);grid-column:2}
+
+/* ---------- MATCH SCORE ---------- */
+.match{background:var(--mint)}
+.match-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+.joblist{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.job{display:grid;grid-template-columns:1fr auto;gap:4px 20px;padding:20px 24px;border-bottom:1px solid var(--line);align-items:center}
+.job:last-child{border-bottom:0}
+.job b{font-size:1.05rem;color:var(--ink)}
+.job small{color:var(--muted);font-size:.9rem;grid-column:1}
+.job strong{font-family:var(--display);font-size:1.5rem;color:var(--ink);grid-row:1;grid-column:2;text-align:right}
+.bar{grid-column:1 / -1;height:8px;background:#E6EFEC;border-radius:8px;margin-top:8px;overflow:hidden}
+.bar em{display:block;height:100%;background:var(--ink-2);border-radius:8px}
+.bar em.hi{background:var(--saffron)}
+
+/* ---------- SPLIT CTA ---------- */
+.split{display:grid;grid-template-columns:1fr 1fr}
+.pane{padding:84px 56px}
+.pane h2{font-family:var(--display);font-weight:800;font-size:clamp(1.7rem,3vw,2.3rem);line-height:1.1;letter-spacing:-.02em;margin-bottom:12px}
+.pane p{max-width:28rem;margin-bottom:28px}
+.pane .cta-row{margin-bottom:0}
+.pane-cand{background:var(--paper);color:var(--ink);border-top:1px solid var(--line)}
+.pane-cand p{color:var(--muted)}
+.pane-cand .btn-ghost{border-color:var(--ink);color:var(--ink)}
+.pane-cand .btn-ghost:hover{background:var(--ink);color:#fff}
+.pane-comp{background:var(--ink-2);color:#fff}
+.pane-comp p{color:#CFE3DD}
+
+footer{background:var(--ink);color:#9FC2BA;text-align:center;padding:26px 20px;font-size:.9rem}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr;padding:32px 0 64px}
+  .scene{max-width:440px;margin:0 auto}
+  .tracks,.match-grid,.split{grid-template-columns:1fr}
+  .track,.track + .track{padding:28px 0 6px;border-left:0}
+  .track + .track{border-top:1px solid var(--line)}
+  .match-grid{gap:36px}
+  .pane{padding:56px 28px}
+  .nav-links{gap:18px}
+  .section{padding:64px 0}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .pill-pop{animation:none}
+}
+</style>
+</head>
+<body>
+
+<div class="hero-shell">
+  <div class="wrap">
+    <nav class="nav">
+      <a class="logo" href="/"><i></i>SmartRecruit</a>
+      <div class="nav-links">
+        <a href="#how">How it works</a>
+        <a href="#match">Match score</a>
+        <a href="#start">Get started</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div>
+        <h1>Hire the right people. Find the right job.</h1>
+        <p class="lead">SmartRecruit puts companies and candidates on one platform. Post a job, apply in a click, and see how well your skills fit before you do.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="/candidate/register/">Find a job</a>
+          <a class="btn btn-ghost" href="/company/register/">Hire talent</a>
+        </div>
+        <p class="signin">Already registered?
+          <a href="/candidate/login/">Candidate login</a>
+          <a href="/company/login/">Company login</a>
+        </p>
+      </div>
+
+      <!-- Illustration: company and candidate shaking hands over an offer letter -->
+      <svg class="scene" viewBox="0 0 520 440" role="img" aria-label="A recruiter shaking hands with a candidate in front of an office building, with an offer letter and an 86 percent match tag">
+        <defs>
+          <pattern id="win" width="30" height="36" patternUnits="userSpaceOnUse">
+            <rect x="6" y="8" width="18" height="20" rx="2" fill="#B9D7CF"/>
+          </pattern>
+        </defs>
+
+        <circle cx="270" cy="220" r="205" fill="#14504F"/>
+
+        <!-- office building -->
+        <rect x="36" y="76" width="152" height="288" rx="6" fill="#E9F3F0"/>
+        <rect x="46" y="90" width="132" height="216" fill="url(#win)"/>
+        <rect x="93" y="318" width="38" height="46" rx="3" fill="#0E3A3B"/>
+        <rect x="76" y="56" width="72" height="20" rx="3" fill="#F5A623"/>
+
+        <!-- ground shadow -->
+        <ellipse cx="290" cy="386" rx="205" ry="14" fill="#0A2A2B" opacity=".35"/>
+
+        <!-- recruiter (company) -->
+        <rect x="177" y="312" width="22" height="72" rx="8" fill="#0A2A2B"/>
+        <rect x="205" y="312" width="22" height="72" rx="8" fill="#0A2A2B"/>
+        <line x1="168" y1="248" x2="160" y2="306" stroke="#F5A623" stroke-width="18" stroke-linecap="round"/>
+        <rect x="164" y="216" width="74" height="122" rx="28" fill="#F5A623"/>
+        <polygon points="190,216 214,216 202,242" fill="#F7F9F8"/>
+        <circle cx="201" cy="182" r="28" fill="#8A5A3C"/>
+        <path d="M173 180 C173 150 229 150 229 180 C215 168 187 168 173 180Z" fill="#1C1917"/>
+
+        <!-- candidate -->
+        <rect x="327" y="312" width="22" height="72" rx="8" fill="#0A2A2B"/>
+        <rect x="355" y="312" width="22" height="72" rx="8" fill="#0A2A2B"/>
+        <line x1="386" y1="252" x2="394" y2="308" stroke="#F7F9F8" stroke-width="18" stroke-linecap="round"/>
+        <rect x="314" y="220" width="74" height="120" rx="28" fill="#F7F9F8"/>
+        <polygon points="344,222 358,222 351,262" fill="#14504F"/>
+        <circle cx="351" cy="187" r="27" fill="#C68B59"/>
+        <path d="M324 185 C324 157 378 157 378 185 C366 173 336 173 324 185Z" fill="#2B1D14"/>
+
+        <!-- handshake -->
+        <line x1="232" y1="248" x2="264" y2="280" stroke="#F5A623" stroke-width="18" stroke-linecap="round"/>
+        <line x1="322" y1="252" x2="272" y2="282" stroke="#F7F9F8" stroke-width="18" stroke-linecap="round"/>
+        <circle cx="267" cy="282" r="12" fill="#B57A4C"/>
+
+        <!-- offer letter -->
+        <g transform="rotate(-6 262 134)">
+          <rect x="222" y="82" width="84" height="104" rx="6" fill="#FFFFFF"/>
+          <rect x="235" y="98" width="38" height="7" rx="2" fill="#0E3A3B"/>
+          <rect x="235" y="114" width="58" height="4" rx="2" fill="#C9DAD5"/>
+          <rect x="235" y="124" width="58" height="4" rx="2" fill="#C9DAD5"/>
+          <rect x="235" y="134" width="40" height="4" rx="2" fill="#C9DAD5"/>
+          <circle cx="280" cy="164" r="13" fill="#2E9E6B"/>
+          <path d="M273 164 l5 5 l9 -10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+
+        <!-- tags -->
+        <g>
+          <rect x="24" y="14" width="136" height="32" rx="16" fill="#F7F9F8"/>
+          <text x="92" y="35" text-anchor="middle" font-family="Figtree,Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#0E3A3B">New job posted</text>
+        </g>
+        <g class="pill-pop">
+          <rect x="352" y="112" width="118" height="36" rx="18" fill="#F5A623"/>
+          <text x="411" y="136" text-anchor="middle" font-family="Figtree,Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#0E3A3B">86% match</text>
+        </g>
+      </svg>
+    </section>
+  </div>
+</div>
+
+<section class="section" id="how">
+  <div class="wrap">
+    <h2>Two sides, one simple flow</h2>
+    <p class="sub">Whether you are looking for work or looking to hire, you can be up and running in a few minutes.</p>
+
+    <div class="tracks">
+      <div class="track">
+        <h3>If you are looking for a job</h3>
+        <ol>
+          <li><b>Create your profile</b><span>Add your skills, qualification and resume.</span></li>
+          <li><b>Browse open jobs</b><span>Every job shows how well your skills match.</span></li>
+          <li><b>Apply and track</b><span>Apply in one click and follow each application's status.</span></li>
+        </ol>
+      </div>
+      <div class="track">
+        <h3>If you are hiring</h3>
+        <ol>
+          <li><b>Register your company</b><span>Set up your company account.</span></li>
+          <li><b>Post a job</b><span>Describe the role and the skills you need.</span></li>
+          <li><b>Review applicants</b><span>See who applied and shortlist the best fit.</span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section match" id="match">
+  <div class="wrap match-grid">
+    <div>
+      <h2>Know your fit before you apply</h2>
+      <p class="sub" style="margin-bottom:0">SmartRecruit compares the skills in your profile with each job description and shows a match score. Spend your time on the roles you are most likely to get.</p>
+    </div>
+    <div class="joblist" aria-label="Example match scores">
+      <div class="job"><b>Python Developer</b><strong>86%</strong><small>Pune, Full-time</small><div class="bar"><em class="hi" style="width:86%"></em></div></div>
+      <div class="job"><b>Django Backend Intern</b><strong>64%</strong><small>Mumbai, Internship</small><div class="bar"><em style="width:64%"></em></div></div>
+      <div class="job"><b>Java Developer</b><strong>22%</strong><small>Hyderabad, Full-time</small><div class="bar"><em style="width:22%"></em></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="split" id="start">
+  <div class="pane pane-cand">
+    <h2>Looking for work?</h2>
+    <p>Create a free profile and start applying to jobs that match your skills.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="/candidate/register/">Create candidate account</a>
+      <a class="btn btn-ghost" href="/candidate/login/">Candidate login</a>
+    </div>
+  </div>
+  <div class="pane pane-comp">
+    <h2>Hiring for your team?</h2>
+    <p>Post your first job and start receiving applications from candidates.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="/company/register/">Register company</a>
+      <a class="btn btn-ghost" href="/company/login/">Company login</a>
+    </div>
+  </div>
+</section>
+
+<footer>&copy; 2026 SmartRecruit. Smart Recruitment &amp; Candidate Management System.</footer>
+
+</body>
+</html>

@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Interview Status</title>
+
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/dashboard-theme.css">
+</head>
+
+
+<body class="app-body">
+
+
+<!-- ================= SIDEBAR ================= -->
+
+<div class="sidebar">
+
+    <div class="brand">
+
+        <span class="mark">🚀</span>
+
+        <span class="text">
+            Smart<span class="accent">Recruit</span>
+            <span class="sub">Candidate</span>
+        </span>
+
+    </div>
+
+
+    <div class="nav">
+
+        <a href="{% url 'candidate_dashboard' %}"
+           class="nav-link">
+
+            <span class="ic">🏠</span>
+            <span class="label">Dashboard</span>
+
+        </a>
+
+
+        <a href="{% url 'candidate_profile' %}"
+           class="nav-link">
+
+            <span class="ic">👤</span>
+            <span class="label">My Profile</span>
+
+        </a>
+
+
+        <a href="{% url 'upload_resume' %}"
+           class="nav-link">
+
+            <span class="ic">📄</span>
+            <span class="label">Upload Resume</span>
+
+        </a>
+
+
+        <a href="{% url 'job_list' %}"
+           class="nav-link">
+
+            <span class="ic">💼</span>
+            <span class="label">Available Jobs</span>
+
+        </a>
+
+
+        <a href="{% url 'applied_jobs' %}"
+           class="nav-link">
+
+            <span class="ic">📋</span>
+            <span class="label">Applied Jobs</span>
+
+        </a>
+
+
+        <a href="{% url 'interview_status' %}"
+           class="nav-link active">
+
+            <span class="ic">📅</span>
+            <span class="label">Interview Status</span>
+
+        </a>
+
+
+        <a href="{% url 'notification' %}"
+           class="nav-link">
+
+            <span class="ic">🔔</span>
+            <span class="label">Notifications</span>
+
+        </a>
+
+    </div>
+
+
+    <div class="nav-foot">
+
+        <a href="{% url 'logout' %}"
+           class="nav-link">
+
+            <span class="ic">🚪</span>
+            <span class="label">Logout</span>
+
+        </a>
+
+    </div>
+
+</div>
+
+
+
+<!-- ================= MAIN PANEL ================= -->
+
+<div class="main-panel">
+
+
+    <!-- ================= TOP BAR ================= -->
+
+    <div class="topbar">
+
+        <div>
+
+            <h2>
+                Interview Status
+            </h2>
+
+            <div class="crumb">
+                All your scheduled and past interviews
+            </div>
+
+        </div>
+
+
+        <div class="topbar-user">
+
+            <div class="avatar">
+
+                {{ candidate.first_name|slice:":1"|upper }}{{ candidate.last_name|slice:":1"|upper }}
+
+            </div>
+
+
+            <div>
+
+                <b>
+                    {{ candidate.first_name }}
+                </b>
+
+                <small>
+                    Candidate
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================= MESSAGES ================= -->
+
+    {% if messages %}
+
+        <div style="
+            padding:20px 34px 0;
+        ">
+
+            {% for message in messages %}
+
+                <p style="
+                    padding:10px 14px;
+                    border-radius:8px;
+                    margin:0 0 10px;
+                    color:#0E3A3B;
+                    background:#eef7f5;
+                    font-weight:600;
+                ">
+
+                    {{ message }}
+
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+    {% endif %}
+
+
+
+    <!-- ================= INTERVIEW LIST ================= -->
+
+    <div class="section"
+         style="
+            margin:26px 34px;
+         ">
+
+
+        <div style="
+            margin-bottom:18px;
+        ">
+
+            <h3 style="
+                margin:0 0 5px;
+            ">
+
+                📅 Interview Schedule
+
+            </h3>
+
+
+            <p style="
+                margin:0;
+                color:#587170;
+            ">
+
+                View all your scheduled and completed interviews.
+
+            </p>
+
+        </div>
+
+
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Company
+                        </th>
+
+                        <th>
+                            Job Role
+                        </th>
+
+                        <th>
+                            Date
+                        </th>
+
+                        <th>
+                            Time
+                        </th>
+
+                        <th>
+                            Mode
+                        </th>
+
+                        <th>
+                            Status
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                {% for iv in interviews %}
+
+                    <tr>
+
+
+                        <!-- COMPANY -->
+
+                        <td>
+
+                            <strong>
+                                {{ iv.application.job.company.company_name }}
+                            </strong>
+
+                        </td>
+
+
+                        <!-- JOB -->
+
+                        <td>
+
+                            {{ iv.application.job.title }}
+
+                        </td>
+
+
+                        <!-- DATE -->
+
+                        <td>
+
+                            {% if iv.interview_date %}
+
+                                {{ iv.interview_date|date:"d M Y" }}
+
+                            {% else %}
+
+                                -
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- TIME -->
+
+                        <td>
+
+                            {% if iv.interview_time %}
+
+                                {{ iv.interview_time|time:"h:i A" }}
+
+                            {% else %}
+
+                                -
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- MODE -->
+
+                        <td>
+
+                            {% if iv.mode == "Online" %}
+
+                                💻 Online
+
+                            {% elif iv.mode == "Offline" %}
+
+                                🏢 Offline
+
+                            {% else %}
+
+                                {{ iv.mode }}
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- STATUS -->
+
+                        <td>
+
+                            {% if iv.status == "Scheduled" %}
+
+                                <span
+                                    class="status scheduled"
+                                    style="font-weight:600;"
+                                >
+
+                                    📅 Scheduled
+
+                                </span>
+
+
+                            {% elif iv.status == "Completed" %}
+
+                                <span
+                                    class="status completed"
+                                    style="font-weight:600;"
+                                >
+
+                                    ✓ Completed
+
+                                </span>
+
+
+                            {% elif iv.status == "Cancelled" %}
+
+                                <span
+                                    class="status rejected"
+                                    style="font-weight:600;"
+                                >
+
+                                    ✕ Cancelled
+
+                                </span>
+
+
+                            {% else %}
+
+                                <span
+                                    class="status"
+                                    style="font-weight:600;"
+                                >
+
+                                    {{ iv.status }}
+
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                {% empty %}
+
+
+                    <!-- ================= EMPTY STATE ================= -->
+
+                    <tr>
+
+                        <td colspan="6"
+                            style="
+                                text-align:center;
+                                padding:45px 20px;
+                            ">
+
+
+                            <div style="
+                                font-size:45px;
+                                margin-bottom:10px;
+                            ">
+
+                                📅
+
+                            </div>
+
+
+                            <strong style="
+                                display:block;
+                                font-size:18px;
+                                margin-bottom:8px;
+                            ">
+
+                                No Interviews Scheduled
+
+                            </strong>
+
+
+                            <span style="
+                                color:#587170;
+                            ">
+
+                                Once a company shortlists you and
+                                schedules an interview, it will
+                                appear here.
+
+                            </span>
+
+
+                        </td>
+
+                    </tr>
+
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================= UPCOMING INTERVIEW ================= -->
+
+    {% if upcoming %}
+
+    <div class="section"
+         style="
+            margin:0 34px 26px;
+         ">
+
+
+        <h3>
+
+            📌 Upcoming Interview Reminder
+
+        </h3>
+
+
+        <p style="
+            color:#587170;
+            margin-bottom:20px;
+        ">
+
+            Your next scheduled interview is coming up.
+
+        </p>
+
+
+        <div style="
+            display:grid;
+            grid-template-columns:
+                repeat(auto-fit,minmax(220px,1fr));
+            gap:15px;
+        ">
+
+
+            <!-- COMPANY -->
+
+            <div>
+
+                <small style="
+                    color:#78908f;
+                ">
+
+                    Company
+
+                </small>
+
+                <p style="
+                    margin:5px 0;
+                    font-weight:600;
+                ">
+
+                    {{ upcoming.application.job.company.company_name }}
+
+                </p>
+
+            </div>
+
+
+            <!-- JOB -->
+
+            <div>
+
+                <small style="
+                    color:#78908f;
+                ">
+
+                    Job Role
+
+                </small>
+
+                <p style="
+                    margin:5px 0;
+                    font-weight:600;
+                ">
+
+                    {{ upcoming.application.job.title }}
+
+                </p>
+
+            </div>
+
+
+            <!-- DATE -->
+
+            <div>
+
+                <small style="
+                    color:#78908f;
+                ">
+
+                    Date
+
+                </small>
+
+                <p style="
+                    margin:5px 0;
+                    font-weight:600;
+                ">
+
+                    {% if upcoming.interview_date %}
+
+                        {{ upcoming.interview_date|date:"d M Y" }}
+
+                    {% else %}
+
+                        To be confirmed
+
+                    {% endif %}
+
+                </p>
+
+            </div>
+
+
+            <!-- TIME -->
+
+            <div>
+
+                <small style="
+                    color:#78908f;
+                ">
+
+                    Time
+
+                </small>
+
+                <p style="
+                    margin:5px 0;
+                    font-weight:600;
+                ">
+
+                    {% if upcoming.interview_time %}
+
+                        {{ upcoming.interview_time|time:"h:i A" }}
+
+                    {% else %}
+
+                        To be confirmed
+
+                    {% endif %}
+
+                </p>
+
+            </div>
+
+
+            <!-- MODE -->
+
+            <div>
+
+                <small style="
+                    color:#78908f;
+                ">
+
+                    Mode
+
+                </small>
+
+                <p style="
+                    margin:5px 0;
+                    font-weight:600;
+                ">
+
+                    {% if upcoming.mode == "Online" %}
+
+                        💻 Online
+
+                    {% elif upcoming.mode == "Offline" %}
+
+                        🏢 Offline
+
+                    {% else %}
+
+                        {{ upcoming.mode }}
+
+                    {% endif %}
+
+                </p>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- ================= MEETING LINK ================= -->
+
+        {% if upcoming.mode == "Online" and upcoming.meeting_link %}
+
+            <div style="
+                margin-top:22px;
+            ">
+
+                <a
+                    href="{{ upcoming.meeting_link }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="apply-btn"
+                    style="text-decoration:none;"
+                >
+
+                    🎥 Join Interview
+
+                </a>
+
+            </div>
+
+        {% endif %}
+
+
+    </div>
+
+    {% endif %}
+
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        © 2026 Smart Recruitment & Candidate Management System
+
+    </footer>
+
+
+</div>
+
+
+</body>
+</html>

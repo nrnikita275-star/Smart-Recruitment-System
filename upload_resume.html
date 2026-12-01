@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Upload Resume</title>
+
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/dashboard-theme.css">
+</head>
+
+
+<body class="app-body">
+
+
+<!-- ================= SIDEBAR ================= -->
+
+<div class="sidebar">
+
+    <div class="brand">
+
+        <span class="mark">🚀</span>
+
+        <span class="text">
+            Smart<span class="accent">Recruit</span>
+            <span class="sub">Candidate</span>
+        </span>
+
+    </div>
+
+
+    <div class="nav">
+
+        <a href="{% url 'candidate_dashboard' %}"
+           class="nav-link">
+
+            <span class="ic">🏠</span>
+            <span class="label">Dashboard</span>
+
+        </a>
+
+
+        <a href="{% url 'candidate_profile' %}"
+           class="nav-link">
+
+            <span class="ic">👤</span>
+            <span class="label">My Profile</span>
+
+        </a>
+
+
+        <a href="{% url 'upload_resume' %}"
+           class="nav-link active">
+
+            <span class="ic">📄</span>
+            <span class="label">Upload Resume</span>
+
+        </a>
+
+
+        <a href="{% url 'job_list' %}"
+           class="nav-link">
+
+            <span class="ic">💼</span>
+            <span class="label">Available Jobs</span>
+
+        </a>
+
+
+        <a href="{% url 'applied_jobs' %}"
+           class="nav-link">
+
+            <span class="ic">📋</span>
+            <span class="label">Applied Jobs</span>
+
+        </a>
+
+
+        <a href="{% url 'interview_status' %}"
+           class="nav-link">
+
+            <span class="ic">📅</span>
+            <span class="label">Interview Status</span>
+
+        </a>
+
+
+        <a href="{% url 'notification' %}"
+           class="nav-link">
+
+            <span class="ic">🔔</span>
+            <span class="label">Notifications</span>
+
+        </a>
+
+    </div>
+
+
+    <div class="nav-foot">
+
+        <a href="{% url 'logout' %}"
+           class="nav-link">
+
+            <span class="ic">🚪</span>
+            <span class="label">Logout</span>
+
+        </a>
+
+    </div>
+
+</div>
+
+
+
+<!-- ================= MAIN PANEL ================= -->
+
+<div class="main-panel">
+
+
+    <!-- ================= TOP BAR ================= -->
+
+    <div class="topbar">
+
+        <div>
+
+            <h2>
+                Upload Resume
+            </h2>
+
+            <div class="crumb">
+                Keep your resume current for recruiters
+            </div>
+
+        </div>
+
+
+        <div class="topbar-user">
+
+            <div class="avatar">
+
+                {{ candidate.first_name|first|upper }}{{ candidate.last_name|first|upper }}
+
+            </div>
+
+
+            <div>
+
+                <b>
+                    {{ candidate.first_name }}
+                    {{ candidate.last_name }}
+                </b>
+
+                <small>
+                    {{ candidate.qualification|default:"Candidate" }}
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================= MESSAGES ================= -->
+
+    {% if messages %}
+
+        {% for message in messages %}
+
+            <p style="
+                color:green;
+                padding:0 34px;
+                font-weight:600;
+            ">
+
+                {{ message }}
+
+            </p>
+
+        {% endfor %}
+
+    {% endif %}
+
+
+
+    <!-- ================= RESUME SECTION ================= -->
+
+    <div class="section"
+         style="
+             max-width:850px;
+             margin:26px auto;
+         ">
+
+
+        <h2>
+            Resume Upload
+        </h2>
+
+        <br>
+
+
+
+        <!-- CANDIDATE INFORMATION -->
+
+        <div class="form-group">
+
+            <input
+                type="text"
+                value="{{ candidate.first_name }} {{ candidate.last_name }}"
+                disabled
+            >
+
+
+            <input
+                type="email"
+                value="{{ candidate.email }}"
+                disabled
+            >
+
+        </div>
+
+
+
+        <!-- CURRENT RESUME -->
+
+        {% if candidate.resume %}
+
+            <div style="
+                padding:18px;
+                margin:20px 0;
+                border-radius:10px;
+                background:#f3f8f8;
+            ">
+
+                <strong>
+                    📄 Current Resume
+                </strong>
+
+
+                <p style="margin-top:8px;">
+
+                    Your current resume is available below.
+
+                </p>
+
+
+                <a
+                    href="{{ candidate.resume.url }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+
+                    View Current Resume
+
+                </a>
+
+            </div>
+
+        {% else %}
+
+            <div style="
+                padding:18px;
+                margin:20px 0;
+                border-radius:10px;
+                background:#f3f8f8;
+            ">
+
+                <strong>
+                    📄 No Resume Uploaded
+                </strong>
+
+
+                <p style="
+                    margin-top:8px;
+                    color:#587170;
+                ">
+
+                    You have not uploaded a resume yet.
+                    Upload one so recruiters can review your profile.
+
+                </p>
+
+            </div>
+
+        {% endif %}
+
+
+
+        <!-- ================= UPLOAD FORM ================= -->
+
+        <form
+            method="POST"
+            action="{% url 'upload_resume' %}"
+            enctype="multipart/form-data"
+        >
+
+            {% csrf_token %}
+
+
+            <label
+                for="resume"
+                style="
+                    display:block;
+                    font-weight:600;
+                    margin-bottom:10px;
+                "
+            >
+
+                {% if candidate.resume %}
+
+                    Replace Resume
+
+                {% else %}
+
+                    Select Resume
+
+                {% endif %}
+
+            </label>
+
+
+            <div class="upload-box">
+
+                <h3>
+                    📄 Select Your Resume
+                </h3>
+
+
+                <p>
+                    Supported formats: PDF / DOC / DOCX
+                </p>
+
+
+                <input
+                    type="file"
+                    id="resume"
+                    name="resume"
+                    accept=".pdf,.doc,.docx"
+                    required
+                >
+
+            </div>
+
+
+            <br>
+
+
+            <button type="submit">
+
+                {% if candidate.resume %}
+
+                    🔄 Update Resume
+
+                {% else %}
+
+                    📤 Upload Resume
+
+                {% endif %}
+
+            </button>
+
+
+        </form>
+
+
+        <!-- ================= INFORMATION ================= -->
+
+        <div style="
+            margin-top:25px;
+            padding:18px;
+            border-radius:10px;
+            background:#f8faf9;
+        ">
+
+            <h3>
+                💡 Resume Tips
+            </h3>
+
+
+            <ul style="
+                line-height:1.8;
+                padding-left:20px;
+            ">
+
+                <li>
+                    Keep your resume updated.
+                </li>
+
+                <li>
+                    Mention your latest skills and projects.
+                </li>
+
+                <li>
+                    Use a clear and professional resume format.
+                </li>
+
+                <li>
+                    Make sure the uploaded file is readable.
+                </li>
+
+            </ul>
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        © 2026 Smart Recruitment & Candidate Management System
+
+    </footer>
+
+
+</div>
+
+</body>
+</html>

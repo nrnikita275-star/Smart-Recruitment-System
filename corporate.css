@@ -1,0 +1,113 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;600&display=swap');
+
+/* SmartRecruit theme: login + register pages
+   Colors: ink #0E3A3B, ink-2 #14504F, saffron #F5A623, paper #F7F9F8, line #D5E2DE */
+
+body:not(.app-body){
+  font-family:"Figtree","Segoe UI",Arial,sans-serif;
+  background:#F7F9F8;
+  color:#18302F;
+  margin:0;
+  line-height:1.6;
+}
+
+/* ---------- top bar ---------- */
+body .auth-nav{
+  display:flex;justify-content:space-between;align-items:center;
+  background:#0E3A3B;padding:18px 48px;box-shadow:none;border:0;position:static;
+}
+body .auth-nav .logo{
+  font-family:"Bricolage Grotesque","Segoe UI",Arial,sans-serif;
+  font-weight:800;font-size:22px;color:#fff;display:flex;align-items:center;gap:10px;
+}
+body .auth-nav .logo::before{
+  content:"";width:13px;height:13px;background:#F5A623;border-radius:3px;transform:rotate(45deg);
+}
+body .auth-nav .logo span{color:#fff}
+body .auth-nav a{
+  color:#CFE3DD;text-decoration:none;font-weight:500;font-size:15px;margin-left:26px;
+}
+body .auth-nav a:hover{color:#F5A623}
+
+/* ---------- login layout ---------- */
+body .auth-wrap{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - 128px)}
+body .auth-visual{
+  background-color:#0E3A3B;
+  background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,.08) 1px,transparent 0);
+  background-size:22px 22px;
+  color:#fff;display:flex;flex-direction:column;justify-content:center;padding:64px;
+}
+body .auth-visual h2{
+  font-family:"Bricolage Grotesque","Segoe UI",Arial,sans-serif;
+  font-weight:800;font-size:clamp(1.9rem,3.4vw,2.8rem);line-height:1.1;
+  letter-spacing:-.02em;color:#fff;margin:0 0 16px;max-width:30rem;
+}
+body .auth-visual p{color:#CFE3DD;font-size:1.05rem;max-width:30rem;margin:0 0 26px}
+body .badge-row{display:flex;flex-wrap:wrap;gap:10px}
+body .badge{
+  border:1px solid rgba(245,166,35,.6);color:#FBE3B4;background:transparent;
+  padding:7px 16px;border-radius:999px;font-size:14px;font-weight:500;
+}
+body .auth-form-side{display:flex;align-items:center;justify-content:center;padding:44px 24px;background:#F7F9F8}
+
+/* ---------- form cards ---------- */
+body .login-box,
+body .register-box{
+  background:#fff;border:1px solid #D5E2DE;border-radius:10px;
+  box-shadow:0 1px 2px rgba(14,58,59,.06);
+  padding:36px;width:100%;box-sizing:border-box;
+}
+body .login-box{max-width:410px}
+body .register-box{max-width:700px}
+body .login-box h2,
+body .register-box h2{
+  font-family:"Bricolage Grotesque","Segoe UI",Arial,sans-serif;
+  color:#0E3A3B;font-weight:800;font-size:1.7rem;margin:0 0 22px;letter-spacing:-.01em;
+}
+
+body .login-box input,
+body .register-box input,
+body .register-box select,
+body .register-box textarea{
+  width:100%;box-sizing:border-box;padding:13px 14px;margin:0 0 14px;
+  border:1px solid #C4D6D1;border-radius:8px;background:#fff;color:#18302F;
+  font-family:inherit;font-size:15px;transition:border-color .15s,box-shadow .15s;
+}
+body .login-box input:focus,
+body .register-box input:focus,
+body .register-box select:focus,
+body .register-box textarea:focus{
+  outline:none;border-color:#14504F;box-shadow:0 0 0 3px rgba(20,80,79,.18);
+}
+body .register-box textarea{min-height:92px;resize:vertical}
+body .register-box .row{display:flex;gap:14px}
+body .register-box .row > *{flex:1;min-width:0}
+
+body .btn-block{
+  width:100%;padding:14px;border:0;border-radius:8px;cursor:pointer;
+  background:#F5A623;color:#0E3A3B;font-family:inherit;font-size:16px;font-weight:700;
+  transition:background .15s;
+}
+body .btn-block:hover{background:#E39510}
+body .btn-block:focus-visible{outline:3px solid #0E3A3B;outline-offset:2px}
+
+body .login-box .links{display:flex;justify-content:space-between;gap:12px;margin-top:20px;font-size:14px}
+body .login-box .links a,
+body .login-link a{color:#14504F;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+body .login-box .links a:hover,
+body .login-link a:hover{color:#0E3A3B}
+body .login-link{text-align:center;margin-top:20px;color:#587170;font-size:14.5px}
+
+/* ---------- footer ---------- */
+body:not(.app-body) footer{
+  background:#0E3A3B;color:#9FC2BA;text-align:center;padding:24px;font-size:14px;margin:0;border:0;
+}
+
+/* ---------- mobile ---------- */
+@media(max-width:820px){
+  body .auth-wrap{grid-template-columns:1fr}
+  body .auth-visual{padding:40px 24px}
+  body .auth-nav{padding:16px 20px}
+  body .register-box .row{flex-direction:column;gap:0}
+  body .login-box,body .register-box{padding:26px}
+}

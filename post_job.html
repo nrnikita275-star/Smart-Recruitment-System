@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Post Job | SmartRecruit</title>
+
+<link rel="stylesheet"
+      href="/static/style.css">
+
+<link rel="stylesheet"
+      href="/static/dashboard-theme.css">
+
+</head>
+
+
+<body class="app-body">
+
+
+<!-- ================= SIDEBAR ================= -->
+
+<div class="sidebar">
+
+    <div class="brand">
+
+        <span class="mark">🏢</span>
+
+        <span class="text">
+            Smart<span class="accent">Recruit</span>
+            <span class="sub">Company</span>
+        </span>
+
+    </div>
+
+
+    <div class="nav">
+
+        <a href="{% url 'company_dashboard' %}"
+           class="nav-link">
+
+            <span class="ic">🏠</span>
+            <span class="label">Dashboard</span>
+
+        </a>
+
+
+        <a href="{% url 'post_job' %}"
+           class="nav-link active">
+
+            <span class="ic">💼</span>
+            <span class="label">Post Job</span>
+
+        </a>
+
+
+        <a href="{% url 'company_dashboard' %}"
+           class="nav-link">
+
+            <span class="ic">👥</span>
+            <span class="label">Candidates</span>
+
+        </a>
+
+
+        <a href="{% url 'company_dashboard' %}"
+           class="nav-link">
+
+            <span class="ic">📄</span>
+            <span class="label">Applications</span>
+
+        </a>
+
+
+        <a href="{% url 'company_dashboard' %}"
+           class="nav-link">
+
+            <span class="ic">📅</span>
+            <span class="label">Interviews</span>
+
+        </a>
+
+
+        <a href="{% url 'company_dashboard' %}"
+           class="nav-link">
+
+            <span class="ic">🔔</span>
+            <span class="label">Notifications</span>
+
+        </a>
+
+    </div>
+
+
+    <div class="nav-foot">
+
+        <a href="{% url 'logout' %}"
+           class="nav-link">
+
+            <span class="ic">🚪</span>
+            <span class="label">Logout</span>
+
+        </a>
+
+    </div>
+
+</div>
+
+
+
+<!-- ================= MAIN PANEL ================= -->
+
+<div class="main-panel">
+
+
+    <!-- TOPBAR -->
+
+    <div class="topbar">
+
+        <div>
+
+            <h2>
+                Post New Job
+            </h2>
+
+            <div class="crumb">
+                Reach the right candidates
+            </div>
+
+        </div>
+
+
+        <div class="topbar-user">
+
+            <div class="avatar">
+
+                {{ request.session.company_name|first|upper }}
+
+            </div>
+
+            <b>
+                {{ request.session.company_name }}
+            </b>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================= FORM SECTION ================= -->
+
+    <div class="section"
+         style="max-width:900px;margin-left:34px;">
+
+
+        <div class="form-box"
+             style="
+                box-shadow:none;
+                border:none;
+                padding:0;
+             ">
+
+
+            <h2>
+                Create Job Vacancy
+            </h2>
+
+
+            <p style="
+                color:#587170;
+                margin-bottom:24px;
+            ">
+
+                Provide the job details below to
+                reach suitable candidates.
+
+            </p>
+
+
+
+            <!-- ================= MESSAGES ================= -->
+
+            {% if messages %}
+
+                {% for message in messages %}
+
+                    <p style="
+                        color:#b42318;
+                        background:#fff1f0;
+                        padding:10px 14px;
+                        border-radius:7px;
+                        margin-bottom:12px;
+                        font-weight:600;
+                    ">
+
+                        {{ message }}
+
+                    </p>
+
+                {% endfor %}
+
+            {% endif %}
+
+
+
+            <!-- ================= JOB FORM ================= -->
+
+            <form
+                method="POST"
+                action="{% url 'post_job' %}"
+            >
+
+                {% csrf_token %}
+
+
+
+                <!-- TITLE + LOCATION -->
+
+                <div class="row">
+
+                    <input
+                        type="text"
+                        name="title"
+                        placeholder="Job Title"
+                        required
+                    >
+
+
+                    <input
+                        type="text"
+                        name="location"
+                        placeholder="Location"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- SALARY + TYPE -->
+
+                <div class="row">
+
+                    <input
+                        type="text"
+                        name="salary"
+                        placeholder="Salary (₹ LPA)"
+                        required
+                    >
+
+
+                    <input
+                        type="text"
+                        name="job_type"
+                        placeholder="Job Type (e.g. Full-time, Fresher)"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- DESCRIPTION -->
+
+                <textarea
+                    name="description"
+                    placeholder="Job Description (mention required skills here, e.g. Python, Django, SQL)"
+                    required
+                    rows="8"
+                ></textarea>
+
+
+
+                <!-- BUTTON -->
+
+                <button
+                    type="submit"
+                    class="btn-block"
+                    style="margin-top:20px;"
+                >
+
+                    Post Job
+
+                </button>
+
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        © 2026 Smart Recruitment & Candidate Management System
+
+    </footer>
+
+
+</div>
+
+
+</body>
+
+</html>

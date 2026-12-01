@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Company Registration</title>
+
+<link rel="stylesheet"
+      href="/static/style.css">
+
+<link rel="stylesheet"
+      href="/static/corporate.css">
+
+</head>
+
+
+<body>
+
+
+<!-- ================= AUTH NAVBAR ================= -->
+
+<div class="auth-nav">
+
+
+    <div class="logo">
+
+        Smart<span>Recruit</span>
+
+    </div>
+
+
+    <div>
+
+        <a href="{% url 'home' %}">
+            Home
+        </a>
+
+
+        <a href="{% url 'company_login' %}">
+            Company Login
+        </a>
+
+    </div>
+
+</div>
+
+
+
+<!-- ================= REGISTRATION ================= -->
+
+<div style="
+    display:flex;
+    justify-content:center;
+    padding:44px 20px;
+">
+
+
+    <div class="register-box fade-up">
+
+
+        <h2>
+            Company Registration
+        </h2>
+
+
+        <p style="
+            color:#587170;
+            text-align:center;
+            margin-bottom:22px;
+        ">
+
+            Create your company account
+            to start recruiting candidates.
+
+        </p>
+
+
+
+        <!-- ================= MESSAGES ================= -->
+
+        {% if messages %}
+
+            {% for message in messages %}
+
+                <p style="
+                    color:#b42318;
+                    background:#fff1f0;
+                    padding:10px 14px;
+                    border-radius:7px;
+                    margin-bottom:12px;
+                    font-weight:600;
+                ">
+
+                    {{ message }}
+
+                </p>
+
+            {% endfor %}
+
+        {% endif %}
+
+
+
+        <!-- ================= FORM ================= -->
+
+        <form
+            method="POST"
+            action="{% url 'company_register' %}"
+        >
+
+            {% csrf_token %}
+
+
+
+            <!-- COMPANY + HR -->
+
+            <div class="row">
+
+                <input
+                    type="text"
+                    name="company_name"
+                    placeholder="Company Name"
+                    required
+                    autocomplete="organization"
+                >
+
+
+                <input
+                    type="text"
+                    name="hr_name"
+                    placeholder="HR Name"
+                    required
+                    autocomplete="name"
+                >
+
+            </div>
+
+
+
+            <!-- EMAIL + MOBILE -->
+
+            <div class="row">
+
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Company Email"
+                    required
+                    autocomplete="email"
+                >
+
+
+                <input
+                    type="tel"
+                    name="mobile"
+                    placeholder="Mobile Number"
+                    required
+                    autocomplete="tel"
+                >
+
+            </div>
+
+
+
+            <!-- ADDRESS -->
+
+            <textarea
+                name="address"
+                placeholder="Company Address"
+                required
+                rows="4"
+            ></textarea>
+
+
+
+            <!-- PASSWORD -->
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Password"
+                required
+                autocomplete="new-password"
+            >
+
+
+
+            <!-- REGISTER -->
+
+            <button
+                type="submit"
+                class="btn-block"
+            >
+
+                Register Company
+
+            </button>
+
+        </form>
+
+
+
+        <!-- ================= LOGIN ================= -->
+
+        <div class="login-link">
+
+            Already Registered?
+
+            <a href="{% url 'company_login' %}">
+                Company Login
+            </a>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    © 2026 Smart Recruitment & Candidate Management System
+
+</footer>
+
+
+</body>
+
+</html>
